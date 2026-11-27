@@ -27,3 +27,9 @@ Session-by-session decisions for the Harmonica docs site. Append-only, newest la
 - **Decisions:** the assistant is named Monica in docs; the action is "Ask Monica".
 - **State:** live, checked on the raw `.md` pages; linked from changelog v0.6.22 and v0.6.24.
 - **Next:** an Encountering guide page once Phase 2 ships (HAR-1875).
+
+## 2026-11-27 — BYOM catalog and Encountering guide
+- **Done:** BYOM page now matches the Pro model catalog, defaults (Sonnet 5.5 for paid Large, Follow Harmonica default) and a Retiring models section. Notifications page says opening an invitation from the bell accepts it. Encountering guide rewritten for reflections and Discuss with Monica.
+- **Decisions:** The guide does not mention the Discussion tab or "shared discussion" (Artem: off by default, confusing term). Who can read a reflection is left unstated beyond other participants until HAR-2028 and HAR-1876 settle it.
+- **State:** All live. The guide has no screenshot; the old one showed the Discussion layout.
+- **Next:** Add a reflection panel screenshot. Add `get_session_edit_history` to the MCP page.
