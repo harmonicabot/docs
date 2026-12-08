@@ -23,8 +23,29 @@ Point any client that supports remote MCP servers at:
 https://app.harmonica.chat/api/mcp/mcp
 ```
 
-The transport is streamable HTTP. Every request must be authenticated. Send the same
-`hm_live_...` API key from [Get an API key](#1-get-an-api-key) as a bearer token:
+The transport is streamable HTTP. Every request must be authenticated, in one of two ways:
+sign in with your Harmonica account (Claude.ai, Claude Desktop and Cowork), or use an API key
+(any client).
+
+### Sign in with your Harmonica account
+
+Claude.ai, Claude Desktop and Cowork can connect with your Harmonica account instead of an
+API key. You need a Harmonica account first; if you don't have one,
+[sign up](https://app.harmonica.chat) before connecting.
+
+1. In Claude, add a custom connector (Customize → Connectors).
+2. Enter the URL `https://app.harmonica.chat/api/mcp/mcp`.
+3. Choose OAuth, then **Your own OAuth client**, and enter the client ID
+   `WGMPx48WBmAD2ihuGeGFH5Gsq0QJuKOQ`. Leave the client secret empty.
+4. Sign in with your Harmonica account and allow access.
+
+Claude asks for two permissions: **read** (see your sessions, projects and results) and
+**write** (create and change sessions and send messages). On Team and Enterprise plans, an
+Owner adds the connector to the organization first, and members then connect to it.
+
+### Use an API key
+
+Send the same `hm_live_...` API key from [Get an API key](#1-get-an-api-key) as a bearer token:
 
 ```
 Authorization: Bearer hm_live_your_key_here
@@ -76,8 +97,7 @@ respective syntax above. OpenCode V1 places `harmonica` directly under `mcp`
 instead of `mcp.servers`. Check the live connection in your client after setup;
 registration alone does not prove authentication works.
 
-Signing in with your Harmonica account instead of pasting a key is not available yet, so an
-API key is currently the only credential the hosted endpoint accepts.
+### Tools on the hosted endpoint
 
 The core tools below are shared with the npm package. Tools explicitly marked
 **hosted only** run in the application runtime and are not available in the npm adapter.
