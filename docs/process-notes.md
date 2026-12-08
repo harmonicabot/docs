@@ -33,3 +33,9 @@ Session-by-session decisions for the Harmonica docs site. Append-only, newest la
 - **Decisions:** The guide does not mention the Discussion tab or "shared discussion" (Artem: off by default, confusing term). Who can read a reflection is left unstated beyond other participants until HAR-2028 and HAR-1876 settle it.
 - **State:** All live. The guide has no screenshot; the old one showed the Discussion layout.
 - **Next:** Add a reflection panel screenshot. Add `get_session_edit_history` to the MCP page.
+
+## 2026-12-08 — MCP sign-in with a Harmonica account
+- **Done:** `cf2551c`: the MCP page documents connecting Claude.ai, Claude Desktop and Cowork with a Harmonica account (custom connector, "Your own OAuth client", public client ID, no secret), and removes the note that only API keys worked. Mintlify deploy succeeded; checked on the raw `.md` page.
+- **Decisions:** the page says a Harmonica account is needed first; the API-key setup stays as the route for other clients.
+- **State:** live.
+- **Next:** say how new people sign up from an assistant once HAR-1869 is decided.
