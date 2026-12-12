@@ -588,8 +588,9 @@ components:
         participant_count:
           type: integer
         created_at:
-          type: string
+          type: [string, 'null']
           format: date-time
+          description: Null for legacy sessions with no stored creation time.
         updated_at:
           type: string
           format: date-time
@@ -612,8 +613,9 @@ components:
         participant_count:
           type: integer
         created_at:
-          type: string
+          type: [string, 'null']
           format: date-time
+          description: Null for legacy sessions with no stored creation time.
         updated_at:
           type: string
           format: date-time
