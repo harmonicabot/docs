@@ -38,6 +38,267 @@ components:
         round eligibility and participant sharing. It grants no workspace role.
 
   schemas:
+    EncounteringSettings:
+      type: object
+      required:
+        - session_id
+        - settings_version
+        - feature_revision
+        - reflections_enabled
+        - discussion_visible
+        - visitor_reflections_enabled
+        - can_manage_funding
+        - method_supported
+        - source_current
+        - audience
+        - provider_health
+      properties:
+        session_id:
+          type: string
+        settings_version:
+          type: string
+        feature_revision:
+          type: integer
+          minimum: 0
+        reflections_enabled:
+          type: boolean
+        discussion_visible:
+          type: boolean
+        visitor_reflections_enabled:
+          type: boolean
+        can_manage_funding:
+          type: boolean
+        method_supported:
+          type: boolean
+        source_current:
+          type:
+            - boolean
+            - "null"
+        audience:
+          type:
+            - string
+            - "null"
+        provider_health:
+          type: string
+          const: not_checked
+        funding_status:
+          const: owner_conflict
+        monica:
+          type: object
+          description: Direct billing owner only. A null covered budget means no extra session cap. Monetary
+            amounts are USD micros.
+          properties:
+            enabled:
+              type: boolean
+            allowance_revision:
+              type: integer
+              minimum: 0
+            mode:
+              enum:
+                - legacy
+                - covered
+                - null
+            state:
+              enum:
+                - available
+                - paused
+                - exhausted
+                - unconfigured
+                - owner_conflict
+                - model_unavailable
+                - budget_exhausted
+                - accounting_unavailable
+                - policy_changed
+            model_available:
+              type:
+                - boolean
+                - "null"
+            funding:
+              enum:
+                - hosted
+                - byom
+            funding_revision:
+              type: string
+            budget_micros:
+              type:
+                - integer
+                - "null"
+            committed_micros:
+              type: integer
+              minimum: 0
+            held_micros:
+              type: integer
+              minimum: 0
+            limit:
+              type:
+                - integer
+                - "null"
+            used:
+              type: integer
+              minimum: 0
+            remaining:
+              type: integer
+              minimum: 0
+    EncounteringFundingConfirmation:
+      oneOf:
+        - type: object
+          properties:
+            mode:
+              type: string
+              const: covered
+            confirmed:
+              type: boolean
+              const: true
+            allowance_revision:
+              type: integer
+              minimum: 0
+              maximum: 2147483647
+            budget_micros:
+              anyOf:
+                - type: integer
+                  exclusiveMinimum: 0
+                  maximum: 1000000000000
+                - type: "null"
+            funding_revision:
+              type: string
+              pattern: ^[a-f0-9]{64}$
+          required:
+            - mode
+            - confirmed
+            - allowance_revision
+            - budget_micros
+            - funding_revision
+          additionalProperties: false
+        - type: object
+          properties:
+            mode:
+              type: string
+              const: legacy
+            confirmed:
+              type: boolean
+              const: true
+            allowance_revision:
+              type: integer
+              minimum: 0
+              maximum: 2147483647
+            limit:
+              type: integer
+              exclusiveMinimum: 0
+              maximum: 2147483647
+          required:
+            - mode
+            - confirmed
+            - allowance_revision
+            - limit
+          additionalProperties: false
+    EncounteringChange:
+      oneOf:
+        - type: object
+          properties:
+            settings_version:
+              type: string
+              pattern: ^[a-f0-9]{64}$
+            enabled:
+              type: boolean
+            funding_confirmation:
+              $ref: "#/components/schemas/EncounteringFundingConfirmation"
+            action:
+              type: string
+              const: reflections
+          required:
+            - settings_version
+            - enabled
+            - action
+          additionalProperties: false
+        - type: object
+          properties:
+            settings_version:
+              type: string
+              pattern: ^[a-f0-9]{64}$
+            enabled:
+              type: boolean
+            funding_confirmation:
+              $ref: "#/components/schemas/EncounteringFundingConfirmation"
+            action:
+              type: string
+              const: visitors
+          required:
+            - settings_version
+            - enabled
+            - action
+          additionalProperties: false
+        - type: object
+          properties:
+            settings_version:
+              type: string
+              pattern: ^[a-f0-9]{64}$
+            action:
+              type: string
+              const: discussion
+            visible:
+              type: boolean
+            funding_confirmation:
+              $ref: "#/components/schemas/EncounteringFundingConfirmation"
+          required:
+            - settings_version
+            - action
+            - visible
+          additionalProperties: false
+        - type: object
+          properties:
+            settings_version:
+              type: string
+              pattern: ^[a-f0-9]{64}$
+            action:
+              type: string
+              const: pause_monica
+            expected_allowance_revision:
+              type: integer
+              minimum: 0
+              maximum: 2147483647
+          required:
+            - settings_version
+            - action
+            - expected_allowance_revision
+          additionalProperties: false
+        - type: object
+          properties:
+            settings_version:
+              type: string
+              pattern: ^[a-f0-9]{64}$
+            action:
+              type: string
+              const: enable_covered_monica
+            confirmed:
+              type: boolean
+              const: true
+            expected_allowance_revision:
+              type: integer
+              minimum: 0
+              maximum: 2147483647
+            funding:
+              type: string
+              enum:
+                - hosted
+                - byom
+            funding_revision:
+              type: string
+              pattern: ^[a-f0-9]{64}$
+            budget_micros:
+              anyOf:
+                - type: integer
+                  exclusiveMinimum: 0
+                  maximum: 1000000000000
+                - type: "null"
+          required:
+            - settings_version
+            - action
+            - confirmed
+            - expected_allowance_revision
+            - funding
+            - funding_revision
+            - budget_micros
+          additionalProperties: false
     BmcId:
       type: string
       minLength: 1
@@ -2659,6 +2920,76 @@ paths:
               schema:
                 $ref: '#/components/schemas/StakeholderMapError'
 
+  /sessions/{id}/encountering:
+    get:
+      operationId: getEncounteringSettings
+      summary: Inspect Reflections settings and Monica readiness
+      tags:
+        - Sessions
+      description: Session owners can check the current results source and method. Only the direct billing
+        owner sees funding. No provider health check runs. Readiness does not guarantee participant
+        access or a successful reply.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Current settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EncounteringSettings"
+        "401":
+          description: Authentication required
+        "403":
+          description: Access denied
+        "429":
+          description: Rate limited
+        "503":
+          description: Configuration unavailable
+    patch:
+      operationId: updateEncounteringSettings
+      summary: Change one Reflections or Monica setting
+      tags:
+        - Sessions
+      description: Requires a new owner API key with encountering:manage. Supply the settings_version from
+        the latest read. Only the direct billing owner can enable spending. Confirm the exact funding
+        terms when a switch activates an enabled allowance. Pause preserves usage. After conflicts or
+        uncertain results read again before deciding whether to change anything.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EncounteringChange"
+      responses:
+        "200":
+          description: Current settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EncounteringSettings"
+        "400":
+          description: Invalid action or confirmation
+        "401":
+          description: Authentication required
+        "403":
+          description: Access denied
+        "409":
+          description: Stale or incompatible settings
+        "429":
+          description: Rate limited
+        "503":
+          description: Configuration unavailable
   /sessions/{id}/chain-state:
     get:
       operationId: getChainState
