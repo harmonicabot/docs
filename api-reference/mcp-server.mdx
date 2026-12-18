@@ -196,6 +196,8 @@ Add the server to your AI tool's MCP config:
 | Tool | Description |
 |------|-------------|
 | `create_session` | Create a new deliberation session and get a shareable join URL |
+| `get_encountering_settings` | Hosted only. Inspect one owned session by `session_id`. Readiness checks configuration without contacting a model. |
+| `update_encountering_settings` | Hosted only. Supply `session_id` and one `change` object with the latest `settings_version`. Create a key with **Manage Reflections** in API Keys. Only the billing owner can authorize future AI usage. Read back after an uncertain change before deciding what to do next. |
 | `update_session` | Update session metadata (topic, goal, context, critical, prompt) |
 | `close_session` | Close a session without deleting participant threads, messages, summaries, or other data |
 | `reopen_session` | Reopen a completed session so participants can join or continue again |
