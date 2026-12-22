@@ -5,7 +5,7 @@ description: "Use your own AI API keys to power Harmonica with any supported mod
 
 ## Overview
 
-Bring Your Own Model (BYOM) lets you connect your own AI provider API keys to Harmonica. When BYOM is active, participant conversations, session summaries, Ask Monica and the session builder run on your own keys. [Some other features](#what-still-runs-on-harmonica-accounts) still run on Harmonica's accounts.
+Bring Your Own Model (BYOM) lets you connect your own AI provider API keys to Harmonica. When BYOM is active, participant conversations, session summaries and analysis, imported sources, Ask Monica and the session builder run on your own keys. [Some other features](#what-still-runs-on-harmonica-accounts) still run on Harmonica's accounts.
 
 ## Why use BYOM?
 
@@ -67,9 +67,6 @@ These features don't use your key, even when all three tiers are set to your own
 
 | Feature | Runs on | What it receives |
 |---------|---------|------------------|
-| Cross-Pollination, question coverage, session findings, supporting quotes, the facilitation checks behind session reviews, and SWOT, Cynefin, Six Hats and Wardley outputs | Harmonica's AI models | Participants' messages |
-| Findings from files, transcripts and web pages | Harmonica's AI models | The text of the source |
-| Reflection round invitations, memory record replies and HARMONICA.md suggestions | Harmonica's AI models | Details of the session or project they are written for |
 | Project knowledge narrative | Harmonica's AI models | Findings from the project's sessions and sources |
 | Opinion maps | Harmonica's AI models and OpenAI | Findings, sources and participants' messages |
 | Search across files, transcripts and repositories | OpenAI | The indexed text, and the messages or questions used to search it |
@@ -78,9 +75,15 @@ These features don't use your key, even when all three tiers are set to your own
 
 Harmonica's AI models come from Anthropic, OpenAI and Google.
 
+## Question coverage needs an Anthropic key
+
+[Question coverage](/guides/hosts/session-results#knowing-when-a-session-has-covered-its-ground) shows how many of a session's core questions have been explored. If your Medium tier uses your own key, coverage only works when that key is from Anthropic. It always runs on Claude Sonnet 4.6, whichever Claude model you chose.
+
+With a key from another provider, Harmonica hides coverage. If you switch back to an Anthropic key, the saved coverage returns at the session's next update.
+
 ## If your key fails
 
-On Pro and Enterprise, you can turn on **Use Harmonica's models when my key fails (uses credits)** in **Settings → AI models**. If it's off, or you're on another plan, Harmonica doesn't switch to its own models: requests that need your key fail until it works again.
+On Pro and Enterprise, you can turn on **Use Harmonica's models when my key fails (uses credits)** in **Settings → AI models**. If it's off, or you're on another plan, Harmonica doesn't switch to its own models: requests that need your key fail until it works again. Question coverage never switches: it stays as it was until your key works.
 
 ## Platform models vs BYOM
 
