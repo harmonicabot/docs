@@ -5,13 +5,13 @@ description: "Use your own AI API keys to power Harmonica with any supported mod
 
 ## Overview
 
-Bring Your Own Model (BYOM) lets you connect your own AI provider API keys to Harmonica. When BYOM is active, your sessions use your own keys instead of Harmonica's — removing usage limits and giving you full control over which models power your facilitation.
+Bring Your Own Model (BYOM) lets you connect your own AI provider API keys to Harmonica. When BYOM is active, participant conversations, session summaries, Ask Monica and the session builder run on your own keys. [Some other features](#what-still-runs-on-harmonica-accounts) still run on Harmonica's accounts.
 
 ## Why use BYOM?
 
 - **No credit limits** — BYOM sessions don't consume your Harmonica balance
 - **Model choice** — pick the exact model for your use case (faster, cheaper, higher quality, or open-source)
-- **Data control** — requests go directly to your chosen provider under your own terms of service
+- **Data control** — requests made with your key go to your chosen provider under your own terms of service. [Some features](#what-still-runs-on-harmonica-accounts) don't use your key
 - **Self-hosting** — combine BYOM with a self-hosted Harmonica instance for fully self-contained deployment
 
 ## Supported providers
@@ -23,23 +23,23 @@ Harmonica supports API keys from these providers:
 | **OpenAI** | GPT-6 Luna, GPT-6.1 Terra, GPT-6.1 Sol | Most widely used |
 | **Anthropic** | Claude Haiku 5.5, Claude Sonnet 5.5 | High quality facilitation |
 | **Google** | Gemini 3.5 Flash-Lite, Gemini 3.8 Flash, Gemini 3.1 Pro | Good balance of speed and quality |
-| **Ollama** | Llama, Mistral, Qwen | Local models, fully offline |
+| **Ollama** | Llama, Mistral, Qwen | Local models, for self-hosted Harmonica |
 | **OpenAI-compatible** | Any provider with an OpenAI-compatible API | Custom base URL supported |
 
 ## LTD plan requirement
 
-If you are on the Lifetime Deal (LTD) plan, BYOM is required to create sessions. LTD accounts do not use Harmonica's monthly AI credit balance — all LLM calls must go through your own keys. If you try to create a session without any BYOM keys configured, the session creation flow will block with a prompt to set up your keys first. A banner on the dashboard also reminds you when no keys are detected.
+If you are on the Lifetime Deal (LTD) plan, BYOM is required to create sessions: you need your own key, with one of your own models chosen for each of the three tiers. LTD sessions do not use Harmonica's monthly AI credit balance, though [some features](#what-still-runs-on-harmonica-accounts) still run on Harmonica's accounts. If a key or model is missing, the session creation flow will block with a prompt to set it up first. A banner on the dashboard also reminds you when no keys are detected.
 
 ## Setting up BYOM
 
 <Steps>
   <Step title="Go to Settings">
-    Navigate to **Settings** → **Integrations** in your Harmonica dashboard. The **AI Models** section at the top of that tab is where you manage your BYOM keys and model assignments.
+    Open **Settings** in your Harmonica dashboard and select the **AI models** tab. This is where you manage your BYOM keys and model assignments.
   </Step>
 
   <Step title="Add an API key">
     Click **Add API Key** and enter:
-    - **Provider** — select from the supported list, or choose "OpenAI-compatible" for custom endpoints
+    - **Provider** — select from the supported list, or choose "Custom (OpenAI-compatible)" for other endpoints
     - **API Key** — your key from the provider's dashboard
     - **Base URL** — auto-filled for standard providers, customizable for self-hosted or compatible APIs
     - **Name** — a label to help you identify this key
@@ -51,13 +51,36 @@ If you are on the Lifetime Deal (LTD) plan, BYOM is required to create sessions.
     - **Medium** — main facilitation conversations
     - **Large** — summaries, synthesis, and complex analysis
 
-    Choose which of your available models to use for each tier. Harmonica recommends GPT-6 Luna for Small and GPT-6.1 Terra for Medium and Large with an OpenAI key, and Claude Haiku 5.5 for Small and Medium and Claude Sonnet 5.5 for Large with an Anthropic key. A cheaper model can also be chosen for a higher tier.
+    Choose one of your own models for each of the three tiers. A tier set to a Harmonica model runs on Harmonica's account, and your sessions then use your credit balance.
+
+    Harmonica recommends GPT-6 Luna for Small and GPT-6.1 Terra for Medium and Large with an OpenAI key, and Claude Haiku 5.5 for Small and Medium and Claude Sonnet 5.5 for Large with an Anthropic key. A cheaper model can also be chosen for a higher tier.
   </Step>
 
   <Step title="Create sessions as usual">
     Once configured, all new sessions automatically use your models. No other changes needed — the facilitation experience is the same.
   </Step>
 </Steps>
+
+## What still runs on Harmonica accounts
+
+These features don't use your key, even when all three tiers are set to your own models:
+
+| Feature | Runs on | What it receives |
+|---------|---------|------------------|
+| Cross-Pollination, question coverage, session findings, supporting quotes, the facilitation checks behind session reviews, and SWOT, Cynefin, Six Hats and Wardley outputs | Harmonica's AI models | Participants' messages |
+| Findings from files, transcripts and web pages | Harmonica's AI models | The text of the source |
+| Reflection round invitations, memory record replies and HARMONICA.md suggestions | Harmonica's AI models | Details of the session or project they are written for |
+| Project knowledge narrative | Harmonica's AI models | Findings from the project's sessions and sources |
+| Opinion maps | Harmonica's AI models and OpenAI | Findings, sources and participants' messages |
+| Search across files, transcripts and repositories | OpenAI | The indexed text, and the messages or questions used to search it |
+| Web pages you attach | Firecrawl | The page's address |
+| Voice input | Deepgram | The speaker's audio |
+
+Harmonica's AI models come from Anthropic, OpenAI and Google.
+
+## If your key fails
+
+On Pro and Enterprise, you can turn on **Use Harmonica's models when my key fails (uses credits)** in **Settings → AI models**. If it's off, or you're on another plan, Harmonica doesn't switch to its own models: requests that need your key fail until it works again.
 
 ## Platform models vs BYOM
 
@@ -86,6 +109,8 @@ When a provider retires a model, Settings → AI Models stops offering it for ne
 BYOM gives you access to any model from any supported provider, regardless of your Harmonica plan.
 
 ## How billing works with BYOM
+
+When all three tiers use your own models:
 
 - **BYOM users pay their AI provider directly** — Harmonica doesn't charge for LLM usage
 - **Session creation doesn't reserve balance** — no credit checks when creating or running sessions
