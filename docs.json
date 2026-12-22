@@ -87,6 +87,7 @@
               "PATCH /projects/{id}/sensemaking",
               "POST /sessions",
               "GET /sessions",
+              "GET /sessions/reflection-metadata",
               "GET /sessions/{id}",
               "GET /sessions/{id}/encountering",
               "PATCH /sessions/{id}/encountering",

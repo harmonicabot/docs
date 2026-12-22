@@ -3980,6 +3980,84 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+  /sessions/reflection-metadata:
+    get:
+      operationId: getReflectionMetadata
+      tags: [Sessions]
+      summary: Count saved reflection conversations
+      description: |
+        Returns separate participant and visitor conversation counts for up to 25
+        requested sessions. The caller needs an explicit editor-or-higher grant
+        on each session or a linked Project. The platform session metadata
+        capability grants no additional access. Unknown and unauthorized sessions
+        are omitted. Authorized sessions without saved history return zeros.
+
+        A non-withdrawn conversation is counted once when it contains a saved
+        human turn. Preview conversations are excluded. The counts include
+        private histories and do not reveal any messages or identities.
+      parameters:
+        - name: session_id
+          in: query
+          required: true
+          description: Repeat this parameter for each session ID.
+          style: form
+          explode: true
+          schema:
+            type: array
+            minItems: 1
+            maxItems: 25
+            items:
+              type: string
+              minLength: 1
+              maxLength: 256
+              pattern: '^\S+$'
+      responses:
+        '200':
+          description: Authorized session counts in request order, with duplicate IDs collapsed.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              example: 'private, no-store'
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [session_id, participant_conversation_count, visitor_conversation_count]
+                      properties:
+                        session_id:
+                          type: string
+                        participant_conversation_count:
+                          type: integer
+                          minimum: 0
+                        visitor_conversation_count:
+                          type: integer
+                          minimum: 0
+        '400':
+          description: Missing or invalid session ID batch.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          description: Reflection metadata could not be read.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
   /sessions/{id}:
     get:
       summary: Get session
