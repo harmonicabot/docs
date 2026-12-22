@@ -20,7 +20,7 @@ All session data — conversations, summaries, participant responses — is stor
 Harmonica does not use your session data to train AI models. Conversations are processed by the configured LLM provider (OpenAI, Anthropic, Google, or your own via [BYOM](/guides/hosts/byom)) to generate facilitation responses and summaries, but the data is not retained by Harmonica for model training purposes.
 
 <Note>
-  Each LLM provider has their own data policies. If this is a concern, consider using [BYOM](/guides/hosts/byom) with a provider whose terms you've reviewed, or use local models via Ollama for fully offline operation.
+  Each LLM provider has their own data policies. If this is a concern, consider using [BYOM](/guides/hosts/byom) with a provider whose terms you've reviewed. [Some features](/guides/hosts/byom#what-still-runs-on-harmonica-accounts) still run on Harmonica's accounts. To run the AI models on your own infrastructure, self-host Harmonica with local models via Ollama.
 </Note>
 
 ## Participant anonymity
@@ -39,7 +39,7 @@ Harmonica is open-core under the [AGPL license](https://github.com/harmonicabot/
 
 - **Source code is public** — you can audit exactly how data is handled
 - **Self-hosting is supported** — run Harmonica on your own infrastructure for full data sovereignty
-- **BYOM (Bring Your Own Model)** — use your own AI provider keys so conversation data only flows to providers you control
+- **BYOM (Bring Your Own Model)** — use your own AI provider keys for conversations and summaries. [Some features](/guides/hosts/byom#what-still-runs-on-harmonica-accounts) still send data through Harmonica's accounts
 
 For organizations with strict data residency or compliance requirements, self-hosting with BYOM and local models (via Ollama) provides a fully self-contained deployment where no data leaves your infrastructure.
 
