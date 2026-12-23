@@ -848,6 +848,7 @@ components:
           description: Whether pasted participant links can be read and added as shared sources. Defaults to true.
         participant_count:
           type: integer
+          description: 'People with at least one answer who are included in the summary. Host test runs never count.'
         created_at:
           type: [string, 'null']
           format: date-time
@@ -873,6 +874,7 @@ components:
           enum: [active, completed]
         participant_count:
           type: integer
+          description: 'People with at least one answer who are included in the summary. Host test runs never count.'
         created_at:
           type: [string, 'null']
           format: date-time
@@ -1618,6 +1620,7 @@ components:
           enum: [active]
         participant_count:
           type: integer
+          description: 'People with at least one answer who are included in the summary. Host test runs never count.'
         created_at:
           type: string
           format: date-time
