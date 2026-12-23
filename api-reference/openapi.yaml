@@ -1595,6 +1595,79 @@ components:
           description: Forum topic ID (if group has topics enabled)
       required: [group_id]
 
+    SessionCheck:
+      type: object
+      description: What creating a session would do.
+      required: [can_create, problems, warnings, written_by_ai, settings, cost, template]
+      properties:
+        can_create:
+          type: boolean
+        problems:
+          type: array
+          description: Every reason why the session can't be created. Creating returns the first one as its error.
+          items:
+            type: object
+            required: [field, code, message]
+            properties:
+              field:
+                type: [string, 'null']
+                description: The field to change. Null when it's about the account.
+              code:
+                type: string
+                enum: [validation_error, forbidden, rate_limited, payment_required]
+              message:
+                type: string
+        warnings:
+          type: array
+          description: The session would be created, but not quite as asked.
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+        written_by_ai:
+          type: array
+          description: Fields that AI would write while creating the session.
+          items:
+            type: string
+            enum: [prompt, welcome_message, meta_description]
+        settings:
+          type: object
+          description: The settings as they would be saved on your plan.
+          properties:
+            results_visibility:
+              type: string
+              enum: [public, participants, host]
+            cross_pollination:
+              type: boolean
+        cost:
+          type: object
+          required: [paid_by, reserved_cents, per_participant_cents]
+          properties:
+            paid_by:
+              type: string
+              enum: [own_keys, harmonica, balance]
+              description: Your own AI keys, Harmonica (complimentary accounts), or your balance.
+            reserved_cents:
+              type: integer
+              description: Held from your balance when the session is created, for 10 participants.
+            per_participant_cents:
+              type: integer
+            balance_cents:
+              type: integer
+              description: Only when your balance pays.
+        template:
+          type: [object, 'null']
+          required: [id, kind]
+          properties:
+            id:
+              type: string
+            kind:
+              type: string
+              enum: [single, multi_step]
     SessionCreated:
       type: object
       description: Session object returned after creation. Extends SessionListItem with a join URL.
@@ -3980,6 +4053,36 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+  /sessions/check:
+    post:
+      summary: Check a session before creating it
+      description: |
+        Takes the same body as `POST /sessions` and says what creating it would do.
+        It saves nothing and calls no AI provider, so it costs nothing.
+        A session with problems is still a normal answer: read `can_create`.
+      operationId: checkSession
+      tags: [Sessions]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSessionRequest'
+      responses:
+        '200':
+          description: What creating this session would do
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionCheck'
+        '400':
+          description: The body isn't a JSON object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
   /sessions/reflection-metadata:
     get:
       operationId: getReflectionMetadata
