@@ -1457,6 +1457,41 @@ components:
           items:
             $ref: '#/components/schemas/DistributionTarget'
           description: Distribution channels for the session (e.g. Telegram groups)
+        welcome_message:
+          type: string
+          description: Markdown message participants see before they start. AI writes it if you leave it out.
+        meta_description:
+          type: string
+          description: Text for link previews. AI writes it if you leave it out.
+        summary_prompt:
+          type: string
+          description: Instructions for the summary, instead of the template's or the standard ones.
+        prompt_summary:
+          type: string
+          description: Short summary of the facilitation prompt. By default, the start of your prompt, or the goal.
+        default_language:
+          type: string
+          enum: [en, ar, bn, zh, cs, da, nl, fi, fr, de, el, he, hi, hu, id, it, ja, ko, 'no', fa, pl, pt, ro, ru, es, sv, th, tr, uk, vi]
+          description: Language participants start in. They can change it.
+        intro_video_url:
+          type: string
+          format: uri
+          description: YouTube, Google Drive, Loom or Vimeo link shown above the welcome message.
+        participant_links_enabled:
+          type: boolean
+          default: true
+          description: Whether participants can add web pages as sources.
+        generation:
+          type: string
+          enum: [auto, none]
+          default: auto
+          description: |
+            - `auto`: AI writes a prompt, welcome message and link preview if you leave them out.
+            - `none`: AI writes nothing. `prompt` and `welcome_message` are required, but a
+              multi-step template brings its own prompt. Without `meta_description`, link
+              previews use a standard text.
+
+            The session costs the same either way.
       required: [topic, goal]
 
     DistributionTarget:
@@ -1625,7 +1660,7 @@ components:
             required: [field, message]
             properties:
               field:
-                type: string
+                type: [string, 'null']
               message:
                 type: string
         written_by_ai:
@@ -1694,6 +1729,24 @@ components:
           type: string
           format: uri
           description: Direct URL for participants to join the session
+        written_by_ai:
+          type: array
+          description: The fields that AI wrote.
+          items:
+            type: string
+            enum: [prompt, welcome_message, meta_description]
+        warnings:
+          type: array
+          description: What isn't quite as asked, although the session was created.
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field:
+                type: [string, 'null']
+                description: The field it's about. Null when it isn't about one.
+              message:
+                type: string
         chain:
           type: object
           description: >-
@@ -1730,7 +1783,7 @@ components:
               type: string
               description: Present when status is noop.
           required: [status]
-      required: [id, topic, goal, status, participant_count, created_at, updated_at, join_url]
+      required: [id, topic, goal, status, participant_count, created_at, updated_at, join_url, written_by_ai, warnings]
 
     ContextSource:
       type: object
