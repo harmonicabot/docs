@@ -5275,6 +5275,12 @@ paths:
       description: |
         Update a project context source's title, position, mcp_config, or a single
         knowledge-curation toggle. Requires a Pro, LTD, or ENTERPRISE subscription.
+        In `mcp_config` only `url`, `bearer` and `tool_allowlist` can be changed; other
+        keys are ignored. A saved token stays with the exact address it was saved for.
+        If `url` differs in any way and the request has no new `bearer`, the token is
+        removed and the response carries a `notice` sentence saying so.
+        A new `bearer` must be sent together with `url`, and saving one switches a
+        stopped connection back on.
       operationId: updateProjectContextSource
       tags: [Context Sources]
       parameters:
@@ -5309,7 +5315,7 @@ paths:
                   required: [itemId, status]
       responses:
         '200': { description: Updated source }
-        '400': { description: No fields to update }
+        '400': { description: 'No fields to update, a private or local MCP address, or a badly formed mcp_config' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { description: Insufficient permissions or tier }
         '404': { description: Source not found in this project }
@@ -5340,7 +5346,8 @@ paths:
       description: |
         Re-snapshot a session reference or re-handshake an MCP source at the project
         level. File sources cannot be refreshed (re-upload required). Requires a Pro,
-        LTD, or ENTERPRISE subscription.
+        LTD, or ENTERPRISE subscription. Refreshing a session reference needs the same
+        access to the original session as adding it.
       operationId: refreshProjectContextSource
       tags: [Context Sources]
       parameters:
@@ -5355,8 +5362,9 @@ paths:
       responses:
         '200': { description: Refreshed source }
         '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { description: Insufficient permissions or tier }
+        '403': { description: 'Insufficient permissions or tier, or no access to the original session' }
         '404': { description: Source not found }
+        '409': { description: 'The MCP address or token changed during the refresh; try again' }
         '422': { description: File sources cannot be refreshed }
   /sessions/{id}/context-sources/file:
     post:
@@ -5689,6 +5697,12 @@ paths:
         Update a context source's title, position, mcp_config, or a single
         knowledge-curation toggle. At least one field must be provided.
         Requires a Pro, LTD, or ENTERPRISE subscription.
+        In `mcp_config` only `url`, `bearer` and `tool_allowlist` can be changed; other
+        keys are ignored. A saved token stays with the exact address it was saved for.
+        If `url` differs in any way and the request has no new `bearer`, the token is
+        removed and the response carries a `notice` sentence saying so.
+        A new `bearer` must be sent together with `url`, and saving one switches a
+        stopped connection back on.
       operationId: updateContextSource
       tags: [Context Sources]
       parameters:
@@ -5786,7 +5800,8 @@ paths:
       summary: Refresh a context source
       description: |
         Re-fetch content for a session, MCP, or URL context source.
-        - **session** sources: re-snapshot the source session's SESSION.md.
+        - **session** sources: re-snapshot the source session's SESSION.md. Needs the same access to
+          the original session as adding it.
         - **mcp** sources: re-handshake the MCP server and update `cached_tools`.
         - **url** sources: re-scrape the page from `source_ref`.
         - **file** sources: not supported — re-upload via POST /file instead (returns 422).
@@ -5819,13 +5834,14 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          description: Insufficient permissions or tier
+          description: Insufficient permissions or tier, or no access to the original session
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409': { description: 'The MCP address or token changed during the refresh; try again' }
         '422':
           description: File sources cannot be refreshed — re-upload required
           content:
