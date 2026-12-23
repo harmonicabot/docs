@@ -923,6 +923,7 @@ components:
           type: boolean
         is_public:
           type: boolean
+          description: Listed for everyone only when true and the template has no personal creator or workspace.
         workspace_id:
           type: string
           format: uuid
@@ -930,6 +931,7 @@ components:
         created_by:
           type: string
           nullable: true
+          description: The template list gives this only for your own templates and null for all others.
         archived_at:
           type: string
           format: date-time
@@ -1005,6 +1007,7 @@ components:
         is_public:
           type: boolean
           default: false
+          description: Only Harmonica admins signed in to the app can set true. Other requests with true get 403.
         workspace_id:
           type: string
           nullable: true
@@ -1054,6 +1057,7 @@ components:
           nullable: true
         is_public:
           type: boolean
+          description: Only Harmonica admins signed in to the app can set true. Other requests with true get 403.
         template_type:
           type: string
           enum: [single, chain]
@@ -1449,6 +1453,7 @@ components:
               others said (drives the end-of-chat "See what others said" link).
             - `public` — anyone with the session URL can see results without
               participating.
+            Any other value is refused with 400.
             MCP / harmonica-chat callers typically pass `participants` since
             programmatic and Telegram-distributed sessions usually want
             distributed visibility.
@@ -4116,7 +4121,8 @@ paths:
                   description: |
                     Move the session into a project, or pass null to detach it
                     from all projects. Requires editor access to the target
-                    project.
+                    project. To detach, anyone other than the session owner also needs
+                    editor access to each project the session is in.
                 results_visibility:
                   type: string
                   enum: [public, participants, community, host]
@@ -4132,6 +4138,7 @@ paths:
                     session will LAND in, so sending it together with a
                     `project_id` that is not bound to an organization, or with
                     `project_id: null`, is rejected with `validation_error`.
+                    Any value not listed here is refused.
               minProperties: 1
       responses:
         '200':
@@ -5011,6 +5018,8 @@ paths:
         Inherited scope is ordered by `created_at`, then `id`, ascending. Project sources
         apply to every session inside the project. Inherited sources are read-only here
         and managed on their session. No tier check on read.
+
+        Without editor access, `mcp_config.url` holds only the site (scheme and host), not the full address.
       operationId: listProjectContextSources
       tags: [Context Sources]
       parameters:
@@ -5460,6 +5469,8 @@ paths:
       description: |
         Returns all context sources attached to the session, ordered by position then created_at.
         No tier requirement — read path is unconditional.
+
+        Without editor access, `mcp_config.url` holds only the site (scheme and host), not the full address.
       operationId: listContextSources
       tags: [Context Sources]
       parameters:
