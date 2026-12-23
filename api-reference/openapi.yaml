@@ -5269,6 +5269,8 @@ paths:
         keys are ignored. A saved token stays with the exact address it was saved for.
         If `url` differs in any way and the request has no new `bearer`, the token is
         removed and the response carries a `notice` sentence saying so.
+        A new `bearer` must be sent together with `url`, and saving one switches a
+        stopped connection back on.
       operationId: updateProjectContextSource
       tags: [Context Sources]
       parameters:
@@ -5687,6 +5689,8 @@ paths:
         keys are ignored. A saved token stays with the exact address it was saved for.
         If `url` differs in any way and the request has no new `bearer`, the token is
         removed and the response carries a `notice` sentence saying so.
+        A new `bearer` must be sent together with `url`, and saving one switches a
+        stopped connection back on.
       operationId: updateContextSource
       tags: [Context Sources]
       parameters:
