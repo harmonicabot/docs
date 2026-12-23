@@ -977,6 +977,7 @@ components:
         installed_by:
           type: string
           nullable: true
+          description: The template list gives this only when it is you, and null otherwise.
 
     CreateTemplateRequest:
       type: object
