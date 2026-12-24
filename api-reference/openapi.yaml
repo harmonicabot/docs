@@ -1464,6 +1464,41 @@ components:
           items:
             $ref: '#/components/schemas/DistributionTarget'
           description: Distribution channels for the session (e.g. Telegram groups)
+        welcome_message:
+          type: string
+          description: Markdown message participants see before they start. AI writes it if you leave it out.
+        meta_description:
+          type: string
+          description: Text for link previews. AI writes it if you leave it out.
+        summary_prompt:
+          type: string
+          description: Instructions for the summary, instead of the template's or the standard ones.
+        prompt_summary:
+          type: string
+          description: Short summary of the facilitation prompt. By default, the start of your prompt, or the goal.
+        default_language:
+          type: string
+          enum: [en, ar, bn, zh, cs, da, nl, fi, fr, de, el, he, hi, hu, id, it, ja, ko, 'no', fa, pl, pt, ro, ru, es, sv, th, tr, uk, vi]
+          description: Language participants start in. They can change it.
+        intro_video_url:
+          type: string
+          format: uri
+          description: YouTube, Google Drive, Loom or Vimeo link shown above the welcome message.
+        participant_links_enabled:
+          type: boolean
+          default: true
+          description: Whether participants can add web pages as sources.
+        generation:
+          type: string
+          enum: [auto, none]
+          default: auto
+          description: |
+            - `auto`: AI writes a prompt, welcome message and link preview if you leave them out.
+            - `none`: AI writes nothing. `prompt` and `welcome_message` are required, but a
+              multi-step template brings its own prompt. Without `meta_description`, link
+              previews use a standard text.
+
+            The session costs the same either way.
       required: [topic, goal]
 
     DistributionTarget:
@@ -1602,6 +1637,79 @@ components:
           description: Forum topic ID (if group has topics enabled)
       required: [group_id]
 
+    SessionCheck:
+      type: object
+      description: What creating a session would do.
+      required: [can_create, problems, warnings, written_by_ai, settings, cost, template]
+      properties:
+        can_create:
+          type: boolean
+        problems:
+          type: array
+          description: Every reason why the session can't be created. Creating returns the first one as its error.
+          items:
+            type: object
+            required: [field, code, message]
+            properties:
+              field:
+                type: [string, 'null']
+                description: The field to change. Null when it's about the account.
+              code:
+                type: string
+                enum: [validation_error, forbidden, rate_limited, payment_required]
+              message:
+                type: string
+        warnings:
+          type: array
+          description: The session would be created, but not quite as asked.
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field:
+                type: [string, 'null']
+              message:
+                type: string
+        written_by_ai:
+          type: array
+          description: Fields that AI would write while creating the session.
+          items:
+            type: string
+            enum: [prompt, welcome_message, meta_description]
+        settings:
+          type: object
+          description: The settings as they would be saved on your plan.
+          properties:
+            results_visibility:
+              type: string
+              enum: [public, participants, host]
+            cross_pollination:
+              type: boolean
+        cost:
+          type: object
+          required: [paid_by, reserved_cents, per_participant_cents]
+          properties:
+            paid_by:
+              type: string
+              enum: [own_keys, harmonica, balance]
+              description: Your own AI keys, Harmonica (complimentary accounts), or your balance.
+            reserved_cents:
+              type: integer
+              description: Held from your balance when the session is created, for 10 participants.
+            per_participant_cents:
+              type: integer
+            balance_cents:
+              type: integer
+              description: Only when your balance pays.
+        template:
+          type: [object, 'null']
+          required: [id, kind]
+          properties:
+            id:
+              type: string
+            kind:
+              type: string
+              enum: [single, multi_step]
     SessionCreated:
       type: object
       description: Session object returned after creation. Extends SessionListItem with a join URL.
@@ -1628,6 +1736,24 @@ components:
           type: string
           format: uri
           description: Direct URL for participants to join the session
+        written_by_ai:
+          type: array
+          description: The fields that AI wrote.
+          items:
+            type: string
+            enum: [prompt, welcome_message, meta_description]
+        warnings:
+          type: array
+          description: What isn't quite as asked, although the session was created.
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field:
+                type: [string, 'null']
+                description: The field it's about. Null when it isn't about one.
+              message:
+                type: string
         chain:
           type: object
           description: >-
@@ -1664,7 +1790,7 @@ components:
               type: string
               description: Present when status is noop.
           required: [status]
-      required: [id, topic, goal, status, participant_count, created_at, updated_at, join_url]
+      required: [id, topic, goal, status, participant_count, created_at, updated_at, join_url, written_by_ai, warnings]
 
     ContextSource:
       type: object
@@ -3987,6 +4113,36 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+  /sessions/check:
+    post:
+      summary: Check a session before creating it
+      description: |
+        Takes the same body as `POST /sessions` and says what creating it would do.
+        It saves nothing and calls no AI provider, so it costs nothing.
+        A session with problems is still a normal answer: read `can_create`.
+      operationId: checkSession
+      tags: [Sessions]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSessionRequest'
+      responses:
+        '200':
+          description: What creating this session would do
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionCheck'
+        '400':
+          description: The body isn't a JSON object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
   /sessions/reflection-metadata:
     get:
       operationId: getReflectionMetadata
