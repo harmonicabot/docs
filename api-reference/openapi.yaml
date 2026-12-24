@@ -1393,6 +1393,7 @@ components:
             Requires editor access to the project.
         roster:
           type: array
+          maxItems: 100
           description: |
             HAR-1582 - participants for a chain template's first step. Only
             meaningful when template_id resolves to a chain template; ignored

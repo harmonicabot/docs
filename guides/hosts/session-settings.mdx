@@ -11,10 +11,10 @@ After creating a session, you can adjust its settings at any time. This guide co
 
 The facilitator prompt controls how the AI guides conversations with participants. To edit it:
 
-1. Open your session and go to settings
-2. Click **Edit facilitator prompt**
-3. Modify the instructions using natural language
-4. Save your changes
+1. Open your session and select **Edit session**
+2. Open **Session design**, then **Facilitation Approach**
+3. Change the instructions in plain language
+4. Select **Save**
 
 The updated prompt will apply to all new conversations. Existing conversations that are already in progress will not be affected.
 
@@ -34,10 +34,10 @@ You can restore any previous version directly from the history view. The restore
 
 The summary prompt controls how participant conversations are synthesized. To edit it:
 
-1. Go to the session results page
-2. Click **Edit summary prompt**
-3. Adjust the instructions to change what the summary focuses on or how it's formatted
-4. Save to regenerate the summary
+1. Open your session and select **Edit session**
+2. Open **Session design**, then **Summary Generation Prompt**
+3. Change what the summary focuses on or how it's formatted
+4. Select **Save**. If the summary hasn't updated, select the refresh icon above it
 
 ## Session status
 
@@ -54,6 +54,9 @@ Closing a session stops new participant activity while keeping everything the se
 produced. Participant threads, messages, summaries and other session data are preserved,
 so closing is never destructive and is safe to undo.
 
+When you end a session on the website, nobody new can join. People who keep the chat open have
+15 minutes to finish. If they reload the page or close it, they can't continue.
+
 Reopening a closed session makes it active again, so participants can join or continue
 where they left off.
 
@@ -63,13 +66,19 @@ Both actions are available on the session itself, through the
 [MCP server](/api-reference/mcp-server) as `close_session` and `reopen_session`.
 Closing requires editor access or higher.
 
-## Visibility settings
+## Who can open the results
 
-Control what participants and collaborators can see:
+New sessions you create on the website start as **Participants only**. You can choose something else under **Results visibility** in **Final review**, before you launch. To change it later, open the session, select **Share access** and use **Results Visibility**. The change applies straight away, including to links you've already shared.
 
-- Configure which result tabs are visible (summary, responses, chat, etc.)
-- Set whether the session is public or private
-- Control access to the session link
+| Setting | Who can open the results page |
+|---|---|
+| **Public, anyone with link** (Pro) | Anyone who has the results link, including people it's forwarded to |
+| **Participants only** | People who answered at least one question. In sessions with several steps, and in Delphi sessions, only people who finished their conversation |
+| **Host only** | You, as the session's owner |
+
+With **Participants only**, Harmonica recognizes people in the browser where they answered, until they close it. On another device or later, they need the personal link in the email copy they can ask for when they finish. If everyone should be able to come back to the results later, choose **Public, anyone with link**.
+
+This setting covers the shared results page. You, and anyone you give access to the session or its project, can also read each person's answers.
 
 ## Sharing and invitations
 
@@ -80,20 +89,15 @@ Every session has a unique link in the format `app.harmonica.chat/chat?s={sessio
 - **Copy the link** -- Share it via email, messaging, or any other channel
 - **Generate a QR code** -- Useful for in-person events or printed materials
 
-### Email invitations
+### Inviting participants by email
 
-You can send session invitations directly from Harmonica:
+1. Open your session and select **Edit invitation**
+2. Adjust the message and the email subject
+3. Select **Email** to open the invitation in your own email app, or **Copy invitation** to paste it somewhere else
 
-1. Go to the session's share settings
-2. Enter participant email addresses
-3. Send invitations -- participants will receive an email with a link to join
-
-### Share settings
-
-Configure how the session can be shared:
-
-- Toggle public access on or off
-- Control whether the link can be reshared by participants
+<Warning>
+  Don't add participants under **Share access**. It's for colleagues: everyone you invite there, including viewers, can read every participant's answers.
+</Warning>
 
 ## Participant question editor
 
@@ -113,9 +117,10 @@ You can modify the pre-session form questions after creating the session:
 
 To delete a session:
 
-1. Open the session settings
-2. Click **Delete session**
-3. Confirm the deletion
+1. Open the session and select **More**, then **Delete**
+2. Confirm the deletion
+
+Only the session's owner can delete it. In a [chain](/guides/hosts/chains), finish the chain first, then delete its sessions starting with the last one.
 
 <Warning>
   Deleting a session permanently removes all conversations, responses, and results. This action cannot be undone.

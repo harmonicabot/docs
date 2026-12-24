@@ -9,45 +9,43 @@ After participants contribute to your session, Harmonica automatically synthesiz
 
 ## Result tabs
 
-Your session results page has several tabs:
+Your session page shows the results in tabs. **Ask Monica** sits beside them; on a phone, it opens from a button.
 
 ### Summary
 
-The **Summary** tab shows an AI-generated synthesis of all participant conversations. It highlights key themes, common viewpoints, and notable insights across all responses.
+The **Summary** tab shows an AI-generated synthesis of the participants' conversations: key themes, common viewpoints and notable insights. If there isn't one yet, select **Generate summary**.
 
-- Summaries are generated in real time -- you don't need to wait for the session to end
-- A color indicator shows the summary status:
-  - **Green** -- up to date
-  - **Yellow** -- currently updating
-  - **Gray** -- needs update (new conversations have come in since the last summary)
-
-<Tip>
-  If participants are still contributing, the summary will automatically update as new conversations come in.
-</Tip>
+While you have the page open, Harmonica updates the summary now and then. It waits until people pause and several new responses have come in. To include everything straight away, select the refresh icon above the summary. An amber dot on the icon means some responses or changes aren't in the summary yet.
 
 ### Responses
 
-The **Responses** tab lists all participant submissions. For each participant, you can see:
+The **Responses** tab lists the participants, whether they finished, and whether they're included in the summary. Select a person to read their full conversation.
 
-- Their pre-session form answers
-- Completion status
-- Timestamps
+Your own test runs appear separately under **Preview runs**. They're left out of the summary unless you include them.
+
+### Reflections
+
+The **Reflections** tab shows the conversations with Monica that participants chose to share with you. See [Reflect on session results with Monica](/guides/participants/encountering).
+
+### Review
+
+The **Review** tab checks how the facilitator handled the session. See [Reviewing facilitator behavior](#reviewing-facilitator-behavior).
+
+### Saved Insights
+
+When Monica gives you an answer worth keeping, select **Save insight** below it. You'll find it in the **Saved Insights** tab.
+
+### Maps
+
+Sessions that use the SWOT Analysis or Stakeholder Analysis template also have a **SWOT matrix** or **Stakeholder map** tab.
 
 <Tip>
-  Preview runs you do as the host — to test the facilitator before sharing the link — appear here on the Responses tab and can be counted toward your session's results, so you can see exactly what a participant would experience.
+  Looking for your documents and links? They're under **Edit session**, in **Sources**.
 </Tip>
 
-### Chat
+## Sharing the results
 
-The **Chat** tab shows the full conversation logs from all participants. You can read through individual conversations to see the detailed exchanges between participants and the AI facilitator.
-
-### Custom Insights
-
-The **Custom Insights** tab lets you add your own observations and analysis on top of the AI-generated summary. Use this to annotate results with your own interpretation or highlight specific findings.
-
-### Files
-
-If participants or you have uploaded documents (PDFs up to 10MB), they appear in the **Files** tab with metadata and download options.
+Select **Copy results link** above the results to share them, or **View participant results** to open the page as participants see it. Who can open the link depends on the session's [results visibility](/guides/hosts/session-settings#who-can-open-the-results).
 
 ## Reviewing facilitator behavior
 
@@ -55,7 +53,7 @@ If participants or you have uploaded documents (PDFs up to 10MB), they appear in
   The **Review** tab is available on Pro plans.
 </Note>
 
-After participants have finished their conversations, a **Review** tab appears on your session results page. It gives you an AI-generated audit of how the facilitator handled the session.
+Open the **Review** tab on your session page once the session has a summary. It gives you an AI-generated audit of how the facilitator handled the session.
 
 ### What it shows
 
@@ -69,7 +67,7 @@ Each finding includes:
 
 ### Apply a finding to your session
 
-For any finding you agree with, click **Apply**. This opens your session's **Session Design** panel with the suggested rule pre-staged in the Facilitation Approach. Review the proposed change, edit it if you want to adjust the wording, and save it. The rule becomes part of your facilitation prompt going forward.
+For any finding you agree with, click **Apply**. This opens your session's **Session design** panel with the suggested rule pre-staged in the Facilitation Approach. Review the proposed change, edit it if you want to adjust the wording, and save it. The rule becomes part of your facilitation prompt going forward.
 
 <Tip>
   Applying a finding doesn't rewrite your facilitation prompt — it appends an additive rule. Your existing prompt stays intact.
@@ -79,24 +77,24 @@ You can re-run the review at any time if you've made changes and want a fresh as
 
 ## Quotes as evidence
 
-The session summary can display direct quotes from participant conversations as evidence for each finding. Instead of describing what participants said, the summary shows what they actually wrote.
+You can add word-for-word quotes from participants to the results they see, so that readers can check what each part of the summary is based on.
+
+<Warning>
+  Everyone who can open the participant results will see these quotes, and you can't turn them off later. They are labelled Participant 1, Participant 2 and so on instead of with names, but in a small group people may still recognize who said what.
+</Warning>
+
+### Add quotes
+
+Hosts and editors can do this once the session has a summary. Above it, select **Add quotes from** (the button also shows how many responses it will use), read the notice, and select **Add quotes**.
+
+Quotes from new responses are added as people finish.
 
 ### Where quotes appear
 
-When grounding is enabled, each section of the rendered summary expands to show a **Supporting voices** block — a set of short verbatim excerpts, labeled with anonymized participant identifiers (Participant 1, Participant 2, and so on). The quotes are tied to the specific summary claim they support, not shown as a general appendix.
-
-### Enable grounding on a session
-
-A **Ground with quotes** button is available on the session results page for hosts on Pro. Clicking it runs the grounding pass, which reads each participant's conversation, extracts the relevant verbatim excerpts, and maps them to the appropriate summary sections. The result is saved and displayed immediately.
-
-You can run grounding on any session that already has a summary — including older sessions created before this feature launched.
-
-### Re-running the summary
-
-Grounding is re-run automatically whenever the summary regenerates. The quotes stay in sync with the current summary.
+Select **View participant results** and open a section of the summary. Its quotes are at the end, under **Supporting voices**. They don't appear in the summary on your own session page.
 
 <Note>
-  Quotes are extracted verbatim from participant transcripts and checked against the actual conversation text before being included. No quote can appear in the summary that was not said by a participant.
+  Every quote is checked against the participant's conversation before it's added.
 </Note>
 
 ## Asking Monica about results
@@ -141,16 +139,16 @@ When a session has settled, a reflection-round action appears on the results ove
 
 You can control which participants are included in the summary:
 
-- **Include/Exclude toggle** -- Click on a participant to exclude them from the summary. This is useful if a response is a test entry or off-topic.
+- In the **Responses** tab, switch **Include in summary** off for a participant to leave them out. This is useful if a response is a test entry or off-topic.
 - When you exclude or include a participant, the summary will regenerate to reflect the change.
 
 ## Editing the summary prompt
 
 You can customize how the summary is generated:
 
-1. Click **Edit summary prompt** from the results page
-2. Modify the instructions that guide summary generation
-3. Save to regenerate the summary with your new instructions
+1. Select the pencil icon above the summary. It opens **Session design**
+2. Open **Summary Generation Prompt**, edit it and select **Save**
+3. Select the refresh icon above the summary if it hasn't updated yet
 
 This is useful when you want the summary to focus on specific aspects of the conversations or use a particular format.
 
@@ -158,17 +156,15 @@ This is useful when you want the summary to focus on specific aspects of the con
 
 You can export your session data for further analysis:
 
-- **Export responses** -- Download participant answers
-- **Export chat logs** -- Download full conversation transcripts
-- **Export summary** -- Download the synthesized summary
-
-Exports are available in machine-readable formats for use in spreadsheets or other tools.
+- **Conversations**: in the **Responses** tab, select **Export**, choose the participants and download a JSON file
+- **Summary**: select the download icon above the summary to copy it, or to export it as Markdown or HTML
+- **Saved insights**: select **Export All Insights** in the **Saved Insights** tab
 
 ## Summary best practices
 
 <CardGroup cols={2}>
   <Card title="Let conversations finish" icon="clock">
-    While summaries update in real time, they're most useful once most participants have completed their conversations.
+    A summary is most useful once most participants have finished their conversations.
   </Card>
 
   <Card title="Exclude test entries" icon="filter">

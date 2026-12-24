@@ -9,81 +9,60 @@ Harmonica supports multi-user collaboration so you can share sessions and projec
 
 ## Roles
 
-Harmonica uses role-based permissions for shared resources:
+| Role | What they can do |
+|------|----------|
+| **Owner** | Everything, including deleting the session or project. This is the person who created it. Ownership can't be transferred |
+| **Editor** (Pro) | Change the session or project, and invite others |
+| **Viewer** | Look, but not change anything |
 
-| Role | Sessions | Projects | Settings |
-|------|----------|----------|----------|
-| **Owner** | Full control | Full control | Can delete |
-| **Admin** | Create, edit, delete | Manage members, edit settings | Full access |
-| **Editor** | Create and edit sessions | Add sessions to project | Limited |
-| **Viewer** | View sessions and results | View project and sessions | Read-only |
-
-The **Owner** is the person who created the session or project. Ownership cannot be transferred.
+<Warning>
+  Everyone you invite, including viewers, can read each participant's full conversation. Invite colleagues here, not participants. To invite participants, send them the [session link](/guides/hosts/session-settings#sharing-and-invitations).
+</Warning>
 
 ## Sharing a session
 
-To share a session with a collaborator:
-
-1. Open the session settings
-2. Go to sharing or access settings
-3. Invite a user by email or username
-4. Assign a role (admin, editor, or viewer)
-
-Collaborators will be able to access the session according to their assigned role.
+1. Open the session and select **Share access**
+2. Under **Invite Users**, enter one or more email addresses, separated by commas
+3. Choose an **Access Level** and add a message if you like
+4. Select **Send Invites**
 
 ## Sharing a project
 
-Projects can be shared with your team:
+Open the project, select **Invite Team** and follow the same steps.
 
-1. Open the project settings
-2. Go to member management
-3. Invite users by email or username
-4. Set their permission level
-
-When you share a project, collaborators get access to all sessions within that project according to their role.
+People you invite to a project can open every session in it, including sessions you add later. An editor of the project can edit its sessions, but only a session's owner can delete it.
 
 <Tip>
-  Use projects to organize related sessions and share them all at once, rather than sharing each session individually.
+  Use projects to share related sessions all at once, rather than sharing each session individually.
 </Tip>
 
-## Invitation landing page
+## What happens when you invite someone
 
-When you invite someone to a session or project, they receive an email with a link. That link leads to an invitation landing page — a preview that shows the session or project name, a short description, and the role they are being invited into.
+They get an email with a link to the session or project. When they sign in with the address you invited, they have access straight away. If they don't have an account yet, they create one with that address first.
 
-From the landing page, the invitee can:
+People who already have an account also see the invitation in their [notifications](/guides/hosts/notifications).
 
-- **Accept** — they are added to the session or project at the role you assigned and can immediately access it
-- **Decline** — the invitation is dismissed with no action taken
+## How many people you can invite
 
-If the invitee already has a Harmonica account, accepting automatically links the invitation to their account. If they do not, they will be prompted to create one first.
+You can send up to 200 invitation emails a day. That covers colleagues, past participants and people in sessions with roles together. If a list would take you over 200, none of its invitations are sent, so try a shorter list or wait until the next day.
 
-Hosts also receive an in-app notification when an invitation lands in an existing account's notification center. See [Notifications](/guides/hosts/notifications).
+## Inviting participants back for a new session
 
-## Follow-up invites for future sessions
+You don't need to add participants to a project to reach them again. When they finish a conversation, they can enter their email and tick **Invite me when this team runs a follow-up session**.
 
-When you add someone to a session in a project, they are also recorded as a project-level member. This means they will automatically receive follow-up invitations when new sessions are created in the same project.
+When you launch a new session in the same project on the website, the launch window shows how many people ticked that box in the project's earlier sessions. Keep the box there ticked to email them the session link, or untick it to launch without emailing anyone.
 
-This is useful for recurring research groups, panels, or team-based facilitation where the same participants return across multiple sessions. You do not need to re-invite the same people manually each time.
+Harmonica sends these invitations once per session. If they would take you over the [daily limit](#how-many-people-you-can-invite), the launch window says so, and nobody is emailed.
+
+Saving a draft doesn't email anyone, and neither does opening that draft later. In that case, share the session link yourself.
 
 <Note>
-  Follow-up invites go to participants who have opted in to be notified. Participants can manage their notification preferences at the end of their conversation.
+  Everyone else needs the session link from you. That includes people from sessions with several steps, which don't offer this box.
 </Note>
-
-To remove someone from a project — and stop them receiving follow-up invites for future sessions — go to the project settings, find them in the members list, and remove their access.
 
 ## Managing access
 
-### Changing roles
-
-You can change a collaborator's role at any time from the session or project settings. Only owners and admins can modify roles.
-
-### Removing access
-
-To remove a collaborator:
-
-1. Go to the session or project settings
-2. Find the user in the members list
-3. Remove their access
+Open the same window and select **Manage Access**. You can change someone's access level, remove them, or cancel an invitation that hasn't been accepted yet.
 
 ## Best practices
 
@@ -93,7 +72,7 @@ To remove a collaborator:
   </Card>
 
   <Card title="Use the right role" icon="shield">
-    Give collaborators the minimum role they need. Viewers for stakeholders, editors for team members, admins for co-hosts.
+    Give people the lowest role they need: viewer for someone who only reads the results, editor for a co-host.
   </Card>
 
   <Card title="Review access regularly" icon="eye">

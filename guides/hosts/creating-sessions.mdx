@@ -138,13 +138,13 @@ Before participants start chatting, they'll fill out the pre-session form you co
 While a session is active, you can:
 - See who has joined
 - Monitor participation levels
-- View real-time contributions (depending on settings)
+- Read people's conversations while they're still going
 
 ### Adjusting settings
 
 You can modify some session settings while it's active:
 - Update visibility settings
-- Add or remove participants
+- Leave a participant out of the summary
 - Adjust goals or context if needed
 
 <Warning>
@@ -153,22 +153,9 @@ You can modify some session settings while it's active:
 
 ## Reviewing session results
 
-After participants have contributed, Harmonica generates:
+Your session page shows a summary of what participants said, and each person's full conversation. You can ask Monica about the results, export them and share them.
 
-### Summary
-An overview of key insights synthesized from all participants' contributions.
-
-### Session recap
-A detailed breakdown of the conversation, including:
-- Individual responses
-- Common themes
-- Unique insights
-
-### Custom insights
-Additional analysis based on your session goals and the data collected.
-
-### Similarity scores
-If enabled, you can see how similar or different participants' responses are.
+See [Session Results](/guides/hosts/session-results) for what each tab does.
 
 ## Regenerating after edits
 
@@ -199,7 +186,7 @@ To see and edit all four prompt layers (HARMONICA.md, Platform Guidelines, Facil
 
 ## Customising the participant landing
 
-When participants open your session link, they land on a welcome card before the conversation begins. You can control what they see from the **Landing** tab inside the session overview modal.
+When participants open your session link, they land on a welcome card before the conversation begins. To change what they see, open your session, select **Edit session** and open **Landing page**.
 
 ### What you can set
 
@@ -207,15 +194,34 @@ When participants open your session link, they land on a welcome card before the
 
 **Link preview description** — the short description shown when your invitation link is shared in Slack, Teams, iMessage, and similar platforms. Keep it under 160 characters.
 
-**Video intro** — an optional video embedded above the welcome card. Paste a YouTube, Google Drive, Loom, or Vimeo URL. A thumbnail chip previews your selection before you save.
+**Video intro** — an optional video embedded above the welcome card. Paste a YouTube, Google Drive, Loom, or Vimeo URL. You can also add it while you create the session, in the **Participants** step.
 
 ### AI-drafted welcome message
 
-When you create a session, Harmonica automatically drafts a welcome message from your brief. You will see it pre-filled when you open the Landing tab. Edit it to your voice, or click **Regenerate AI copy** to produce a new draft. If you have unsaved edits, Harmonica will ask before overwriting them.
+When you create a session, Harmonica automatically drafts a welcome message from your brief. You will see it pre-filled when you open **Landing page**. Edit it to your voice, or click **Regenerate AI copy** to produce a new draft. If you have unsaved edits, Harmonica will ask before overwriting them.
 
 ### Save
 
-All three fields save together when you click **Save** in the Landing tab's action bar.
+All three fields save together when you click **Save**.
+
+## Giving people something to read or watch first
+
+People can say more about a topic when they know the basics. But preparation takes time, and it can steer their answers. So decide first what you want to hear: people's first thoughts, or what they think once they know the facts.
+
+If you want first thoughts, skip the materials. If you want informed views:
+
+- **Add one to three links to the welcome message.** Say how long they take, and whether you expect people to read them. For example: "Before you start, please read this two-page summary (5 minutes)." The links open in a new tab.
+- **Or add a short video** as the video intro.
+- **Show more than one side** if people disagree about the topic.
+- **Check that everyone can open them.** Try each link in a private window, where you aren't signed in.
+
+Do this before you share the session link. People can read the welcome message again during the conversation, but they can't go back to the video.
+
+In a [workshop or online meeting](/guides/hosts/live-sessions), you can present the facts yourself and open the session afterwards.
+
+<Tip>
+  Participants can't see the files and links you add as [sources](/guides/hosts/context-sources). Sources help the facilitator ask better questions. If you want people to read something, put it in the welcome message.
+</Tip>
 
 ## Organizing sessions into projects
 
@@ -251,8 +257,8 @@ See our [Managing Projects](/guides/hosts/managing-projects) guide for more deta
 
 ### Participants can't access the session
 
-- **Check the link**: Verify the invitation link is correct and hasn't expired
-- **Visibility settings**: Ensure the session isn't set to private if you want external participants
+- **Check the link**: Make sure people have the whole link. It doesn't expire
+- **Check that the session is open**: If people see "This session has ended", select **Reopen** on the session page. Drafts show the same message until you open them
 - **Contact support**: If issues persist, reach out to [hello@harmonica.chat](mailto:hello@harmonica.chat)
 
 ### Low participation
@@ -281,6 +287,9 @@ See our [Managing Projects](/guides/hosts/managing-projects) guide for more deta
   </Card>
   <Card title="Managing projects" icon="folder" href="/guides/hosts/managing-projects">
     Organize sessions into projects
+  </Card>
+  <Card title="Running a live session" icon="users" href="/guides/hosts/live-sessions">
+    Use Harmonica during a workshop or online meeting
   </Card>
 </CardGroup>
 
