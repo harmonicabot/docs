@@ -1472,7 +1472,7 @@ components:
           description: Text for link previews. AI writes it if you leave it out.
         summary_prompt:
           type: string
-          description: Instructions for the summary, instead of the template's or the standard ones.
+          description: Instructions for the summary, instead of the template's or the standard ones. In a multi-step session, only the first step uses it.
         prompt_summary:
           type: string
           description: Short summary of the facilitation prompt. By default, the start of your prompt, or the goal.
@@ -1483,11 +1483,11 @@ components:
         intro_video_url:
           type: string
           format: uri
-          description: YouTube, Google Drive, Loom or Vimeo link shown above the welcome message.
+          description: YouTube, Google Drive, Loom or Vimeo link shown above the welcome message. In a multi-step session, only the first step uses it.
         participant_links_enabled:
           type: boolean
           default: true
-          description: Whether participants can add web pages as sources.
+          description: Whether participants can add web pages as sources. In a multi-step session, `false` applies only to the first step.
         generation:
           type: string
           enum: [auto, none]
@@ -1646,7 +1646,7 @@ components:
           type: boolean
         problems:
           type: array
-          description: Every reason why the session can't be created. Creating returns the first one as its error.
+          description: Reasons why the session can't be created. Creating returns the first one as its error.
           items:
             type: object
             required: [field, code, message]
@@ -1661,7 +1661,7 @@ components:
                 type: string
         warnings:
           type: array
-          description: The session would be created, but not quite as asked.
+          description: What would differ from your request, for example because of your plan or because a template's steps wouldn't start.
           items:
             type: object
             required: [field, message]
@@ -1682,7 +1682,7 @@ components:
           properties:
             results_visibility:
               type: string
-              enum: [public, participants, host]
+              enum: [public, participants, host, community]
             cross_pollination:
               type: boolean
         cost:
@@ -3947,8 +3947,8 @@ paths:
     patch:
       summary: Publish project as sensemaking topic
       description: |
-        Authors and publishes the project as a public sensemaking topic — the
-        `/explore` hub entry + the `/t/{slug}` page. Send `enabled: true` with a
+        Authors and publishes the project as a public sensemaking topic at
+        `/t/{slug}`. To list it on `/explore`, submit it separately. Send `enabled: true` with a
         `slug` (in this request or already saved) to publish; publishing builds the
         public snapshot from the project's sessions. Editor access required.
       operationId: publishProjectSensemaking
@@ -3994,8 +3994,9 @@ paths:
       summary: Create session
       description: |
         Creates a new deliberation session owned by the authenticated user.
-        If `prompt` is omitted, a facilitation prompt is auto-generated server-side
-        from the topic, goal, context, and critical fields (with a fallback to a basic prompt).
+        If `prompt` is omitted, AI writes a facilitation prompt from the topic, goal,
+        context, and critical fields (with a fallback to a basic prompt). It doesn't with
+        `generation: none`, or when a multi-step template brings its own prompt.
         Returns the created session with a `join_url` for sharing with participants.
       operationId: createSession
       tags: [Sessions]
@@ -5226,7 +5227,7 @@ paths:
                     $ref: '#/components/schemas/SensemakingTopic'
                 required: [data]
         '400':
-          description: The page isn't published with a slug yet
+          description: The project never had a page
           content:
             application/json:
               schema:
