@@ -5161,6 +5161,89 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+  /projects/{id}/sensemaking/gallery:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      summary: Submit a page to Explore
+      description: |
+        Asks Harmonica to list the published page on `/explore`. The Harmonica
+        team reviews each request, so `gallery_status` becomes `pending`, then
+        `approved` or `rejected`. Repeating a request changes nothing. Editor
+        access required.
+      operationId: submitProjectToExplore
+      tags: [Projects]
+      responses:
+        '200':
+          description: The topic with its current `gallery_status`
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/SensemakingTopic'
+                required: [data]
+        '400':
+          description: The page isn't published with a slug yet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: The review status changed at the same time. Read it and try again.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      summary: Withdraw a page from Explore
+      description: |
+        Withdraws the request, or takes a listed page off `/explore`. The page
+        keeps working at `/t/{slug}`. Editor access required.
+      operationId: withdrawProjectFromExplore
+      tags: [Projects]
+      responses:
+        '200':
+          description: The topic with its current `gallery_status`
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/SensemakingTopic'
+                required: [data]
+        '400':
+          description: The page isn't published with a slug yet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: The review status changed at the same time. Read it and try again.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
   /projects/{id}/context-sources:
     get:
       summary: List project context sources
