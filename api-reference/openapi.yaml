@@ -1396,8 +1396,8 @@ components:
           maxItems: 100
           description: |
             HAR-1582 - participants for a chain template's first step. Only
-            meaningful when template_id resolves to a chain template; ignored
-            otherwise.
+            meaningful when template_id resolves to a chain template; unused
+            otherwise. A list in the wrong format is always refused with 400.
 
             Four of the live chain templates declare roles and an assignment
             strategy (Delphi panel, Governance Meeting, Many-to-Many Readiness,
@@ -5227,7 +5227,7 @@ paths:
                     $ref: '#/components/schemas/SensemakingTopic'
                 required: [data]
         '400':
-          description: The project never had a page
+          description: Nothing has been saved for this project's page yet
           content:
             application/json:
               schema:
