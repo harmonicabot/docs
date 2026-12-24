@@ -1249,7 +1249,7 @@ components:
           nullable: true
         active:
           type: boolean
-          description: Whether the participant is still in conversation
+          description: 'False once the participant counts as finished: after the facilitator has shown the recap and they have given at least three answers, or after its goodbye. After the recap they may still correct or add something.'
         messages:
           type: array
           items:
