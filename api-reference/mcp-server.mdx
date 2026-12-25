@@ -215,7 +215,7 @@ Add the server to your AI tool's MCP config:
 | `close_session` | Close a session without deleting participant threads, messages, summaries, or other data |
 | `reopen_session` | Reopen a completed session so participants can join or continue again |
 | `list_sessions` | Paginate sessions by status. Keys explicitly authorized by a current global admin can request platform-wide metadata; per-session content and mutations remain account-scoped. |
-| `get_session` | Get full details of a session (includes facilitation prompt) |
+| `get_session` | Get the details of a session. Its facilitation prompt, background (`context`) and what to gather (`critical`) need editor access |
 | `get_reflection_metadata` | Hosted only. Count saved participant and visitor reflection conversations for up to 25 sessions you can edit. Returns no messages or identities. |
 | `get_chain_state` (hosted only) | Inspect stable chain/step/session IDs and actionable completion, role, and predecessor-summary blockers; requires origin-session owner/admin access |
 | `continue_chain` (hosted only) | Advance through the normal runtime using `session_id` and `expected_step_id`; owner/admin only, no force bypass, replay-safe with actor audit evidence |

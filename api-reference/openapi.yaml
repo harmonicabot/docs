@@ -4257,7 +4257,10 @@ paths:
   /sessions/{id}:
     get:
       summary: Get session
-      description: Returns full details of a session the user has access to.
+      description: |
+        Returns the details of a session the user has access to. `critical`, `context`
+        and `prompt` need editor access: for viewers they are null, and `session_md`
+        leaves the background and critical points out.
       operationId: getSession
       tags: [Sessions]
       parameters:
@@ -4521,6 +4524,7 @@ paths:
       description: |
         Returns the structured SESSION.md brief as raw markdown.
         Auto-generated after summary creation. Returns 404 if not yet generated.
+        For viewers, it leaves the background and critical points out.
       operationId: getSessionMd
       tags: [Sessions]
       parameters:
