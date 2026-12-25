@@ -4957,7 +4957,7 @@ paths:
                 properties:
                   total:
                     type: integer
-                    description: Responses that quotes can come from. Their conversation has ended with the facilitator's goodbye, or the participant has seen their first recap and written nothing for an hour.
+                    description: Responses that quotes can come from. Their conversation has ended with the facilitator's goodbye. If it began at 2027-01-01T12:00:00Z or later, it's also enough that the participant has seen their first recap and written nothing for an hour.
                   grounded:
                     type: integer
                     description: Responses that already have quotes.
@@ -4978,11 +4978,12 @@ paths:
         Shows word-for-word quotes with the results to everyone who can see
         them, labelled Participant 1, 2 and so on, and adds quotes from every
         response that has none, once its conversation has ended with the
-        facilitator's goodbye, or once the participant has seen their first
-        recap and written nothing for an hour. Quotes from later responses are
-        added as people finish. If somebody writes again, their quotes are
-        hidden until new ones are taken. Monica's earlier answers there are
-        hidden. Free, and safe to repeat.
+        facilitator's goodbye. For conversations that began at
+        2027-01-01T12:00:00Z or later, it's also enough that the participant has
+        seen their first recap and written nothing for an hour. Quotes from
+        later responses are added as people finish. If somebody writes again,
+        their quotes are hidden until new ones are taken. Monica's earlier
+        answers there are hidden. Free, and safe to repeat.
       operationId: groundResponses
       tags: [Sessions]
       parameters:
