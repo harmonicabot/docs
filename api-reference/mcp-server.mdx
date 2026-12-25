@@ -71,6 +71,16 @@ claude mcp add-json harmonica '{"type":"http","url":"https://app.harmonica.chat/
 }
 ```
 
+```bash Codex (bash)
+codex mcp add harmonica --url https://app.harmonica.chat/api/mcp/mcp --bearer-token-env-var HARMONICA_API_KEY
+```
+
+```toml Codex config (~/.codex/config.toml)
+[mcp_servers.harmonica]
+url = "https://app.harmonica.chat/api/mcp/mcp"
+bearer_token_env_var = "HARMONICA_API_KEY"
+```
+
 ```json OpenCode V2 config
 {
   "mcp": {
@@ -89,10 +99,12 @@ claude mcp add-json harmonica '{"type":"http","url":"https://app.harmonica.chat/
 </CodeGroup>
 
 Load `HARMONICA_API_KEY` into the environment that starts your client and keep it
-available after restarting the client. These examples store a variable reference,
+available after restarting the client. Apps opened from the Dock may not see a key
+that is only set in the terminal. These examples store a variable reference,
 not the key. Environment-reference syntax differs by client; the
-[Claude Code](https://code.claude.com/docs/en/mcp#environment-variable-expansion-in-mcp-json)
-and [OpenCode V2](https://opencode.ai/v2/docs/mcp-servers/) references document the
+[Claude Code](https://code.claude.com/docs/en/mcp#environment-variable-expansion-in-mcp-json),
+[Codex](https://learn.chatgpt.com/docs/extend/mcp) and
+[OpenCode V2](https://opencode.ai/v2/docs/mcp-servers/) references document the
 respective syntax above. OpenCode V1 places `harmonica` directly under `mcp`
 instead of `mcp.servers`. Check the live connection in your client after setup;
 registration alone does not prove authentication works.
@@ -138,7 +150,7 @@ instance rather than switching them to Pro's hosted endpoint.
 ### 1. Get an API key
 
 1. [Sign up for Harmonica](https://app.harmonica.chat) if you haven't already (free)
-2. Go to your [Profile](https://app.harmonica.chat/profile) > **API Keys** > **Generate API Key**
+2. Go to [Settings > Integrations](https://app.harmonica.chat/settings?tab=integrations). Under **Harmonica API keys**, select **Create Key**, then **Create**
 3. Copy your `hm_live_...` key — it's only shown once
 
 ### 2. Configure your AI tool
@@ -161,7 +173,7 @@ Add the server to your AI tool's MCP config:
 }
 ```
 
-```json Cursor (.cursor/mcp.json)
+```json Cursor (~/.cursor/mcp.json)
 {
   "mcpServers": {
     "harmonica": {
@@ -198,12 +210,12 @@ Add the server to your AI tool's MCP config:
 | `check_session` | Hosted only. See what `create_session` would do with the same fields: all the problems it finds, what AI would write, your settings and the cost. It creates nothing and uses no AI. |
 | `create_session` | Create a new deliberation session and get a shareable join URL. On the hosted server you can also send your own welcome message, link preview, summary instructions, language and video. With `generation: "none"`, AI writes nothing. |
 | `get_encountering_settings` | Hosted only. Inspect one owned session by `session_id`. Readiness checks configuration without contacting a model. |
-| `update_encountering_settings` | Hosted only. Supply `session_id` and one `change` object with the latest `settings_version`. Create a key with **Manage Reflections** in API Keys. Only the billing owner can authorize future AI usage. Read back after an uncertain change before deciding what to do next. |
+| `update_encountering_settings` | Hosted only. Supply `session_id` and one `change` object with the latest `settings_version`. Create a key with **Manage Reflections** in **Settings > Integrations**. Only the billing owner can authorize future AI usage. Read back after an uncertain change before deciding what to do next. |
 | `update_session` | Update session metadata (topic, goal, context, critical, prompt) |
 | `close_session` | Close a session without deleting participant threads, messages, summaries, or other data |
 | `reopen_session` | Reopen a completed session so participants can join or continue again |
 | `list_sessions` | Paginate sessions by status. Keys explicitly authorized by a current global admin can request platform-wide metadata; per-session content and mutations remain account-scoped. |
-| `get_session` | Get full details of a session (includes facilitation prompt) |
+| `get_session` | Get the details of a session. Its facilitation prompt, background (`context`) and what to gather (`critical`) need editor access |
 | `get_reflection_metadata` | Hosted only. Count saved participant and visitor reflection conversations for up to 25 sessions you can edit. Returns no messages or identities. |
 | `get_chain_state` (hosted only) | Inspect stable chain/step/session IDs and actionable completion, role, and predecessor-summary blockers; requires origin-session owner/admin access |
 | `continue_chain` (hosted only) | Advance through the normal runtime using `session_id` and `expected_step_id`; owner/admin only, no force bypass, replay-safe with actor audit evidence |
