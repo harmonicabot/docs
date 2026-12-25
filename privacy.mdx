@@ -20,7 +20,7 @@ All session data — conversations, summaries, participant responses — is stor
 Harmonica does not use your session data to train AI models. Conversations are processed by the configured LLM provider (OpenAI, Anthropic, Google, or your own via [BYOM](/guides/hosts/byom)) to generate facilitation responses and summaries, but the data is not retained by Harmonica for model training purposes.
 
 <Note>
-  Each LLM provider has their own data policies. If this is a concern, consider using [BYOM](/guides/hosts/byom) with a provider whose terms you've reviewed. [Some features](/guides/hosts/byom#what-still-runs-on-harmonica-accounts) still run on Harmonica's accounts. To run the AI models on your own infrastructure, self-host Harmonica with local models via Ollama.
+  Each LLM provider has their own data policies. If this is a concern, consider using [BYOM](/guides/hosts/byom) with a provider whose terms you've reviewed. [Some features](/guides/hosts/byom#what-still-runs-on-harmonica-accounts) still run on Harmonica's accounts.
 </Note>
 
 ## Participant anonymity
@@ -33,15 +33,12 @@ Hosts can configure sessions to support anonymous participation:
 
 Hosts see individual conversation threads in their dashboard, but can configure visibility settings to control what's shared.
 
-## Open source & self-hosting
+## Open source
 
-Harmonica is open-core under the [AGPL license](https://github.com/harmonicabot/harmonica-web-app):
+Harmonica is open-core under the [AGPL license](https://github.com/harmonicabot/harmonica-web-app). We host it for you. Self-hosting isn't a supported option today.
 
 - **Source code is public** — you can audit exactly how data is handled
-- **Self-hosting is supported** — run Harmonica on your own infrastructure for full data sovereignty
 - **BYOM (Bring Your Own Model)** — use your own AI provider keys for conversations and summaries. [Some features](/guides/hosts/byom#what-still-runs-on-harmonica-accounts) still send data through Harmonica's accounts
-
-For organizations with strict data residency or compliance requirements, self-hosting with BYOM and local models (via Ollama) provides a fully self-contained deployment where no data leaves your infrastructure.
 
 ## Access control
 

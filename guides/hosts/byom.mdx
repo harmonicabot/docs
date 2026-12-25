@@ -12,7 +12,6 @@ Bring Your Own Model (BYOM) lets you connect your own AI provider API keys to Ha
 - **No credit limits** — BYOM sessions don't consume your Harmonica balance
 - **Model choice** — pick the exact model for your use case (faster, cheaper, higher quality, or open-source)
 - **Data control** — requests made with your key go to your chosen provider under your own terms of service. [Some features](#what-still-runs-on-harmonica-accounts) don't use your key
-- **Self-hosting** — combine BYOM with a self-hosted Harmonica instance for fully self-contained deployment
 
 ## Supported providers
 
@@ -23,7 +22,6 @@ Harmonica supports API keys from these providers:
 | **OpenAI** | GPT-6 Luna, GPT-6.1 Terra, GPT-6.1 Sol | Most widely used |
 | **Anthropic** | Claude Haiku 5.5, Claude Sonnet 5.5 | High quality facilitation |
 | **Google** | Gemini 3.5 Flash-Lite, Gemini 3.8 Flash, Gemini 3.1 Pro | Good balance of speed and quality |
-| **Ollama** | Llama, Mistral, Qwen | Local models, for self-hosted Harmonica |
 | **OpenAI-compatible** | Any provider with an OpenAI-compatible API | Custom base URL supported |
 
 <Warning>
@@ -45,7 +43,7 @@ If you are on the Lifetime Deal (LTD) plan, BYOM is required to create sessions:
     Click **Add API Key** and enter:
     - **Provider** — select from the supported list, or choose "Custom (OpenAI-compatible)" for other endpoints
     - **API Key** — your key from the provider's dashboard
-    - **Base URL** — auto-filled for standard providers, customizable for self-hosted or compatible APIs
+    - **Base URL** — auto-filled for standard providers. For another OpenAI-compatible API, enter its public address
     - **Name** — a label to help you identify this key
   </Step>
 
@@ -125,5 +123,5 @@ When all three tiers use your own models:
 - You still need a Harmonica account (free plan is sufficient with BYOM)
 
 <Tip>
-  BYOM is especially useful for organizations that already have enterprise agreements with AI providers, or for self-hosters who want to run Harmonica with local models via Ollama.
+  BYOM is especially useful for organizations that already have enterprise agreements with AI providers.
 </Tip>
