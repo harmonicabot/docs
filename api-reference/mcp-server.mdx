@@ -99,7 +99,8 @@ bearer_token_env_var = "HARMONICA_API_KEY"
 </CodeGroup>
 
 Load `HARMONICA_API_KEY` into the environment that starts your client and keep it
-available after restarting the client. These examples store a variable reference,
+available after restarting the client. Apps opened from the Dock may not see a key
+that is only set in the terminal. These examples store a variable reference,
 not the key. Environment-reference syntax differs by client; the
 [Claude Code](https://code.claude.com/docs/en/mcp#environment-variable-expansion-in-mcp-json),
 [Codex](https://learn.chatgpt.com/docs/extend/mcp) and
@@ -149,7 +150,7 @@ instance rather than switching them to Pro's hosted endpoint.
 ### 1. Get an API key
 
 1. [Sign up for Harmonica](https://app.harmonica.chat) if you haven't already (free)
-2. Go to [Settings > Integrations](https://app.harmonica.chat/settings?tab=integrations). Under **Harmonica API keys**, select **Create Key**
+2. Go to [Settings > Integrations](https://app.harmonica.chat/settings?tab=integrations). Under **Harmonica API keys**, select **Create Key**, then **Create**
 3. Copy your `hm_live_...` key — it's only shown once
 
 ### 2. Configure your AI tool
@@ -172,7 +173,7 @@ Add the server to your AI tool's MCP config:
 }
 ```
 
-```json Cursor (.cursor/mcp.json)
+```json Cursor (~/.cursor/mcp.json)
 {
   "mcpServers": {
     "harmonica": {
@@ -209,7 +210,7 @@ Add the server to your AI tool's MCP config:
 | `check_session` | Hosted only. See what `create_session` would do with the same fields: all the problems it finds, what AI would write, your settings and the cost. It creates nothing and uses no AI. |
 | `create_session` | Create a new deliberation session and get a shareable join URL. On the hosted server you can also send your own welcome message, link preview, summary instructions, language and video. With `generation: "none"`, AI writes nothing. |
 | `get_encountering_settings` | Hosted only. Inspect one owned session by `session_id`. Readiness checks configuration without contacting a model. |
-| `update_encountering_settings` | Hosted only. Supply `session_id` and one `change` object with the latest `settings_version`. Create a key with **Manage Reflections** in API Keys. Only the billing owner can authorize future AI usage. Read back after an uncertain change before deciding what to do next. |
+| `update_encountering_settings` | Hosted only. Supply `session_id` and one `change` object with the latest `settings_version`. Create a key with **Manage Reflections** in **Settings > Integrations**. Only the billing owner can authorize future AI usage. Read back after an uncertain change before deciding what to do next. |
 | `update_session` | Update session metadata (topic, goal, context, critical, prompt) |
 | `close_session` | Close a session without deleting participant threads, messages, summaries, or other data |
 | `reopen_session` | Reopen a completed session so participants can join or continue again |

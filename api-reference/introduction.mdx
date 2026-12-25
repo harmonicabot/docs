@@ -22,17 +22,9 @@ curl https://app.harmonica.chat/api/v1/sessions \
 
 ### Creating an API key
 
-Go to [Settings > Integrations](https://app.harmonica.chat/settings?tab=integrations). Under **Harmonica API keys**, select **Create Key**.
+Go to [Settings > Integrations](https://app.harmonica.chat/settings?tab=integrations). Under **Harmonica API keys**, select **Create Key**, then **Create**.
 
-You can also generate a key via the API (requires an active browser session):
-
-```bash
-curl -X POST https://app.harmonica.chat/api/v1/api-keys \
-  -H "Content-Type: application/json" \
-  -d '{"name": "My integration"}'
-```
-
-The response includes the full key **once** — store it securely. You'll only see the prefix (`hm_live_xxxx`) after creation.
+The full key is shown only **once**, so store it securely. Afterwards you only see its prefix (`hm_live_xxxx`).
 
 ### Access scope
 
