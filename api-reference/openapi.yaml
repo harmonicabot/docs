@@ -2973,10 +2973,11 @@ paths:
         Available only for standalone Stakeholder Analysis sessions. Reading never
         generates a map. A never-generated map returns an empty artifact.
         Public sessions permit anonymous reads. Host-only sessions require owner
-        or admin access; participant sessions also permit editors or a finished
-        non-preview participant's thread_id. Community sessions additionally
-        permit a verified signed-in member of the session's bound community;
-        API-key account emails are not verified community identities.
+        or admin access; participant sessions also permit editors, or the
+        thread_id of a participant who answered at least one question. Community
+        sessions permit editors, a finished participant's thread_id, or a
+        verified signed-in member of the session's bound community; API-key
+        account emails are not verified community identities. Previews never count.
         Private evidence quotes and review metadata require editor access and
         admission to the results audience. Map responses use private, no-store.
       parameters:
@@ -2984,7 +2985,7 @@ paths:
         - name: thread_id
           in: query
           required: false
-          description: Finished non-preview participant proof scoped to this session.
+          description: The participant's own thread_id in this session. Previews don't count.
           schema:
             type: string
       responses:
