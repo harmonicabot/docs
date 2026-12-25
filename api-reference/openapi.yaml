@@ -1410,8 +1410,8 @@ components:
           maxItems: 100
           description: |
             HAR-1582 - participants for a chain template's first step. Only
-            meaningful when template_id resolves to a chain template; ignored
-            otherwise.
+            meaningful when template_id resolves to a chain template; unused
+            otherwise. A list in the wrong format is always refused with 400.
 
             Four of the live chain templates declare roles and an assignment
             strategy (Delphi panel, Governance Meeting, Many-to-Many Readiness,
@@ -1465,8 +1465,10 @@ components:
           description: |
             Who can see aggregated session results.
             - `host` (default) — only the session owner can see results.
-            - `participants` — anyone who completed the session can see what
-              others said (drives the end-of-chat "See what others said" link).
+            - `participants` — anyone who answered at least one question can
+              see what others said, through their own link. In multi-step
+              sessions, only people who finished can (drives the end-of-chat
+              "See what others said" link).
             - `public` — anyone with the session URL can see results without
               participating.
             Any other value is refused with 400.
@@ -1478,6 +1480,41 @@ components:
           items:
             $ref: '#/components/schemas/DistributionTarget'
           description: Distribution channels for the session (e.g. Telegram groups)
+        welcome_message:
+          type: string
+          description: Markdown message participants see before they start. AI writes it if you leave it out.
+        meta_description:
+          type: string
+          description: Text for link previews. AI writes it if you leave it out.
+        summary_prompt:
+          type: string
+          description: Instructions for the summary, instead of the template's or the standard ones. In a multi-step session, only the first step uses it.
+        prompt_summary:
+          type: string
+          description: Short summary of the facilitation prompt. By default, the start of your prompt, or the goal.
+        default_language:
+          type: string
+          enum: [en, ar, bn, zh, cs, da, nl, fi, fr, de, el, he, hi, hu, id, it, ja, ko, 'no', fa, pl, pt, ro, ru, es, sv, th, tr, uk, vi]
+          description: Language participants start in. They can change it.
+        intro_video_url:
+          type: string
+          format: uri
+          description: YouTube, Google Drive, Loom or Vimeo link shown above the welcome message. In a multi-step session, only the first step uses it.
+        participant_links_enabled:
+          type: boolean
+          default: true
+          description: Whether participants can add web pages as sources. In a multi-step session, `false` applies only to the first step.
+        generation:
+          type: string
+          enum: [auto, none]
+          default: auto
+          description: |
+            - `auto`: AI writes a prompt, welcome message and link preview if you leave them out.
+            - `none`: AI writes nothing. `prompt` and `welcome_message` are required, but a
+              multi-step template brings its own prompt. Without `meta_description`, link
+              previews use a standard text.
+
+            The session costs the same either way.
       required: [topic, goal]
 
     DistributionTarget:
@@ -1616,6 +1653,79 @@ components:
           description: Forum topic ID (if group has topics enabled)
       required: [group_id]
 
+    SessionCheck:
+      type: object
+      description: What creating a session would do.
+      required: [can_create, problems, warnings, written_by_ai, settings, cost, template]
+      properties:
+        can_create:
+          type: boolean
+        problems:
+          type: array
+          description: Reasons why the session can't be created. Creating returns the first one as its error.
+          items:
+            type: object
+            required: [field, code, message]
+            properties:
+              field:
+                type: [string, 'null']
+                description: The field to change. Null when it's about the account.
+              code:
+                type: string
+                enum: [validation_error, forbidden, rate_limited, payment_required]
+              message:
+                type: string
+        warnings:
+          type: array
+          description: What would differ from your request, for example because of your plan or because a template's steps wouldn't start.
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field:
+                type: [string, 'null']
+              message:
+                type: string
+        written_by_ai:
+          type: array
+          description: Fields that AI would write while creating the session.
+          items:
+            type: string
+            enum: [prompt, welcome_message, meta_description]
+        settings:
+          type: object
+          description: The settings as they would be saved on your plan.
+          properties:
+            results_visibility:
+              type: string
+              enum: [public, participants, host, community]
+            cross_pollination:
+              type: boolean
+        cost:
+          type: object
+          required: [paid_by, reserved_cents, per_participant_cents]
+          properties:
+            paid_by:
+              type: string
+              enum: [own_keys, harmonica, balance]
+              description: Your own AI keys, Harmonica (complimentary accounts), or your balance.
+            reserved_cents:
+              type: integer
+              description: Held from your balance when the session is created, for 10 participants.
+            per_participant_cents:
+              type: integer
+            balance_cents:
+              type: integer
+              description: Only when your balance pays.
+        template:
+          type: [object, 'null']
+          required: [id, kind]
+          properties:
+            id:
+              type: string
+            kind:
+              type: string
+              enum: [single, multi_step]
     SessionCreated:
       type: object
       description: Session object returned after creation. Extends SessionListItem with a join URL.
@@ -1649,6 +1759,24 @@ components:
           description: |
             Only with `request_id`: whether an earlier request with the same ID
             created this session.
+        written_by_ai:
+          type: array
+          description: The fields that AI wrote.
+          items:
+            type: string
+            enum: [prompt, welcome_message, meta_description]
+        warnings:
+          type: array
+          description: What isn't quite as asked, although the session was created.
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field:
+                type: [string, 'null']
+                description: The field it's about. Null when it isn't about one.
+              message:
+                type: string
         chain:
           type: object
           description: >-
@@ -1685,7 +1813,7 @@ components:
               type: string
               description: Present when status is noop.
           required: [status]
-      required: [id, topic, goal, status, participant_count, created_at, updated_at, join_url]
+      required: [id, topic, goal, status, participant_count, created_at, updated_at, join_url, written_by_ai, warnings]
 
     ContextSource:
       type: object
@@ -2847,10 +2975,11 @@ paths:
         Available only for standalone Stakeholder Analysis sessions. Reading never
         generates a map. A never-generated map returns an empty artifact.
         Public sessions permit anonymous reads. Host-only sessions require owner
-        or admin access; participant sessions also permit editors or a finished
-        non-preview participant's thread_id. Community sessions additionally
-        permit a verified signed-in member of the session's bound community;
-        API-key account emails are not verified community identities.
+        or admin access; participant sessions also permit editors, or the
+        thread_id of a participant who answered at least one question. Community
+        sessions permit editors, a finished participant's thread_id, or a
+        verified signed-in member of the session's bound community; API-key
+        account emails are not verified community identities. Previews never count.
         Private evidence quotes and review metadata require editor access and
         admission to the results audience. Map responses use private, no-store.
       parameters:
@@ -2858,7 +2987,7 @@ paths:
         - name: thread_id
           in: query
           required: false
-          description: Finished non-preview participant proof scoped to this session.
+          description: The participant's own thread_id in this session. Previews don't count.
           schema:
             type: string
       responses:
@@ -3842,8 +3971,8 @@ paths:
     patch:
       summary: Publish project as sensemaking topic
       description: |
-        Authors and publishes the project as a public sensemaking topic — the
-        `/explore` hub entry + the `/t/{slug}` page. Send `enabled: true` with a
+        Authors and publishes the project as a public sensemaking topic at
+        `/t/{slug}`. To list it on `/explore`, submit it separately. Send `enabled: true` with a
         `slug` (in this request or already saved) to publish; publishing builds the
         public snapshot from the project's sessions. Editor access required.
       operationId: publishProjectSensemaking
@@ -3889,8 +4018,9 @@ paths:
       summary: Create session
       description: |
         Creates a new deliberation session owned by the authenticated user.
-        If `prompt` is omitted, a facilitation prompt is auto-generated server-side
-        from the topic, goal, context, and critical fields (with a fallback to a basic prompt).
+        If `prompt` is omitted, AI writes a facilitation prompt from the topic, goal,
+        context, and critical fields (with a fallback to a basic prompt). It doesn't with
+        `generation: none`, or when a multi-step template brings its own prompt.
         Returns the created session with a `join_url` for sharing with participants.
       operationId: createSession
       tags: [Sessions]
@@ -4014,6 +4144,38 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+  /sessions/check:
+    post:
+      summary: Check a session before creating it
+      description: |
+        Takes the same body as `POST /sessions` and says what creating it would do.
+        It saves nothing and calls no AI provider, so it costs nothing.
+        A session with problems is still a normal answer: read `can_create`.
+        It doesn't look up `request_id`. If a request got no answer, repeat the
+        request itself.
+      operationId: checkSession
+      tags: [Sessions]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSessionRequest'
+      responses:
+        '200':
+          description: What creating this session would do
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionCheck'
+        '400':
+          description: The body isn't a JSON object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
   /sessions/reflection-metadata:
     get:
       operationId: getReflectionMetadata
@@ -5023,6 +5185,89 @@ paths:
                     type: string
         '500':
           description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /projects/{id}/sensemaking/gallery:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      summary: Submit a page to Explore
+      description: |
+        Asks Harmonica to list the published page on `/explore`. The Harmonica
+        team reviews each request, so `gallery_status` becomes `pending`, then
+        `approved` or `rejected`. Repeating a request changes nothing. Editor
+        access required.
+      operationId: submitProjectToExplore
+      tags: [Projects]
+      responses:
+        '200':
+          description: The topic with its current `gallery_status`
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/SensemakingTopic'
+                required: [data]
+        '400':
+          description: The page isn't published with a slug yet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: The review status changed at the same time. Read it and try again.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      summary: Withdraw a page from Explore
+      description: |
+        Withdraws the request, or takes a listed page off `/explore`. The page
+        keeps working at `/t/{slug}`. Editor access required.
+      operationId: withdrawProjectFromExplore
+      tags: [Projects]
+      responses:
+        '200':
+          description: The topic with its current `gallery_status`
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/SensemakingTopic'
+                required: [data]
+        '400':
+          description: Nothing has been saved for this project's page yet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: The review status changed at the same time. Read it and try again.
           content:
             application/json:
               schema:
