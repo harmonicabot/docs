@@ -1543,7 +1543,7 @@ components:
           description: The participant's message
         participant_id:
           type: string
-          description: Unique identifier for the participant (e.g. Telegram user ID)
+          description: Your own unique identifier for the participant (e.g. Telegram user ID). Harmonica's own IDs are refused, which are `anonymous_` or `id_` followed by a UUID, and account IDs with `|`
         participant_name:
           type: string
           description: Display name of the participant
@@ -1555,7 +1555,7 @@ components:
       properties:
         participant_id:
           type: string
-          description: Unique identifier for the participant
+          description: Your own unique identifier for the participant. Harmonica's own IDs are refused, which are `anonymous_` or `id_` followed by a UUID, and account IDs with `|`
         participant_name:
           type: string
           description: Display name of the participant
