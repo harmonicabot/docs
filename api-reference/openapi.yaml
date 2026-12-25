@@ -848,6 +848,7 @@ components:
           description: Whether pasted participant links can be read and added as shared sources. Defaults to true.
         participant_count:
           type: integer
+          description: 'People with at least one answer who are included in the summary. Host test runs never count.'
         created_at:
           type: [string, 'null']
           format: date-time
@@ -873,6 +874,7 @@ components:
           enum: [active, completed]
         participant_count:
           type: integer
+          description: 'People with at least one answer who are included in the summary. Host test runs never count.'
         created_at:
           type: [string, 'null']
           format: date-time
@@ -1247,7 +1249,7 @@ components:
           nullable: true
         active:
           type: boolean
-          description: Whether the participant is still in conversation
+          description: 'False once the participant counts as finished: after the facilitator has shown the recap and they have given at least three answers, or after its goodbye. After the recap they may still correct or add something.'
         messages:
           type: array
           items:
@@ -1386,6 +1388,18 @@ components:
         template_id:
           type: string
           description: ID of a template to use
+        request_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: |
+            Your own ID for this request, for example a random UUID. After a
+            timeout or a lost answer, repeat the request with the same ID: you
+            get the session that already exists, and nothing is reserved twice.
+            The answer is then 200 with `already_existed: true`. Its text stays
+            as it is, whatever else the repeated request says.
+            Use a new ID for each session. The same ID with another topic, goal
+            or template is refused with a validation error.
         project_id:
           type: string
           description: |
@@ -1723,9 +1737,11 @@ components:
           type: string
         status:
           type: string
-          enum: [active]
+          enum: [active, completed]
+          description: A new session is active. One from an earlier request can have ended.
         participant_count:
           type: integer
+          description: 'People with at least one answer who are included in the summary. Host test runs never count.'
         created_at:
           type: string
           format: date-time
@@ -1736,6 +1752,11 @@ components:
           type: string
           format: uri
           description: Direct URL for participants to join the session
+        already_existed:
+          type: boolean
+          description: |
+            Only with `request_id`: whether an earlier request with the same ID
+            created this session.
         written_by_ai:
           type: array
           description: The fields that AI wrote.
@@ -4007,6 +4028,12 @@ paths:
             schema:
               $ref: '#/components/schemas/CreateSessionRequest'
       responses:
+        '200':
+          description: An earlier request with the same `request_id` created the session
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionCreated'
         '201':
           description: Session created
           content:
@@ -4907,18 +4934,17 @@ paths:
 
   /sessions/{id}/grounding:
     get:
-      summary: Preview response-grounding cost
+      summary: Check participant quotes
       description: |
-        Returns how many participant responses in the session are grounded vs.
-        ungrounded, and the credit cost (in cents) to ground the remaining ones.
-        No charge, no work performed.
+        Returns whether word-for-word participant quotes are shown with the
+        results, and how many responses have them. Free.
       operationId: getGroundingPreview
       tags: [Sessions]
       parameters:
         - $ref: '#/components/parameters/sessionId'
       responses:
         '200':
-          description: Grounding cost preview
+          description: Quote status
           content:
             application/json:
               schema:
@@ -4926,38 +4952,37 @@ paths:
                 properties:
                   total:
                     type: integer
-                    description: Total participant responses in the session.
+                    description: Responses that quotes can come from. Their conversation has ended with the facilitator's goodbye.
                   grounded:
                     type: integer
-                    description: Responses that already have extracted quotes.
+                    description: Responses that already have quotes.
                   ungrounded:
                     type: integer
-                    description: Responses not yet grounded.
-                  cost_cents:
-                    type: integer
-                    description: Credit cost (cents) to ground all ungrounded responses (10¢ each).
-                required: [total, grounded, ungrounded, cost_cents]
+                    description: Responses without quotes yet.
+                  enabled:
+                    type: boolean
+                    description: Whether quotes are shown with the results.
+                required: [total, grounded, ungrounded, enabled]
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
-        '404':
-          $ref: '#/components/responses/NotFound'
     post:
-      summary: Ground ungrounded responses
+      summary: Add participant quotes
       description: |
-        Extracts verbatim quotes for every not-yet-grounded participant response
-        and charges the session owner 10¢ per response actually grounded.
-        Idempotent: already-grounded responses are skipped, so a repeat call with
-        nothing new performs no work and no charge. Non-PRO callers receive 402
-        if the owner's balance can't cover the estimate (no work is done).
+        Shows word-for-word quotes with the results to everyone who can see
+        them, labelled Participant 1, 2 and so on, and adds quotes from every
+        response that has none, once its conversation has ended with the
+        facilitator's goodbye. Quotes from later responses are added as people
+        finish. Monica's earlier answers there are hidden. Free, and safe to
+        repeat.
       operationId: groundResponses
       tags: [Sessions]
       parameters:
         - $ref: '#/components/parameters/sessionId'
       responses:
         '200':
-          description: Grounding result
+          description: Quotes added
           content:
             application/json:
               schema:
@@ -4965,49 +4990,46 @@ paths:
                 properties:
                   grounded:
                     type: integer
-                    description: Responses grounded by this call.
+                    description: Responses that got quotes in this call.
                   attempted:
                     type: integer
-                    description: Ungrounded responses found (some may have failed extraction).
-                  charged_cents:
-                    type: integer
-                    description: Credits charged (cents). 0 on idempotent no-op or charge failure.
-                  balance_after:
-                    type: integer
-                    nullable: true
-                    description: Owner credit balance after the charge.
-                  charge_failed:
-                    type: boolean
-                    description: Present and true if responses were grounded but the charge failed (a rare balance race); quotes are kept.
+                    description: Responses without quotes that were tried. Some may have failed.
                   message:
                     type: string
-                    description: Present on the idempotent no-op ("All responses already grounded").
-                required: [grounded]
+                    description: Present when there was nothing to do.
+                required: [grounded, attempted]
         '401':
           $ref: '#/components/responses/Unauthorized'
-        '402':
-          description: Insufficient credits (non-PRO owner). No responses grounded.
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      summary: Remove participant quotes
+      description: |
+        Stops showing quotes with the results. The report stays the same, but
+        if it uses a visitor's reflection that quoted it, the report is hidden
+        until it's regenerated. Monica's earlier answers there are hidden, and
+        may stay hidden after quotes are added again. The quotes stay saved, so
+        adding them again shows the same ones.
+      operationId: removeGrounding
+      tags: [Sessions]
+      parameters:
+        - $ref: '#/components/parameters/sessionId'
+      responses:
+        '200':
+          description: Quotes removed
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  error:
-                    type: object
-                    properties:
-                      code:
-                        type: string
-                        example: payment_required
-                      message:
-                        type: string
-                  cost_cents:
-                    type: integer
-                  balance_cents:
-                    type: integer
+                  enabled:
+                    type: boolean
+                    enum: [false]
+                required: [enabled]
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
-        '404':
-          $ref: '#/components/responses/NotFound'
 
   /sessions/{id}/regenerate-facilitation-prompt:
     post:

@@ -26,6 +26,10 @@ Harmonica supports API keys from these providers:
 | **Ollama** | Llama, Mistral, Qwen | Local models, for self-hosted Harmonica |
 | **OpenAI-compatible** | Any provider with an OpenAI-compatible API | Custom base URL supported |
 
+<Warning>
+**Use a paid Google key.** [Google's terms](https://ai.google.dev/gemini-api/terms) don't allow free keys if your participants are in the European Economic Area, Switzerland or the United Kingdom. If you're outside those places yourself, Google may also read what participants write on a free key and use it to improve its products. Your key is paid when its Google Cloud project has an active billing account.
+</Warning>
+
 ## LTD plan requirement
 
 If you are on the Lifetime Deal (LTD) plan, BYOM is required to create sessions: you need your own key, with one of your own models chosen for each of the three tiers. LTD sessions do not use Harmonica's monthly AI credit balance, though [some features](#what-still-runs-on-harmonica-accounts) still run on Harmonica's accounts. If a key or model is missing, the session creation flow will block with a prompt to set it up first. A banner on the dashboard also reminds you when no keys are detected.
