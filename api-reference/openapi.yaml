@@ -1465,8 +1465,10 @@ components:
           description: |
             Who can see aggregated session results.
             - `host` (default) — only the session owner can see results.
-            - `participants` — anyone who completed the session can see what
-              others said (drives the end-of-chat "See what others said" link).
+            - `participants` — anyone who answered at least one question can
+              see what others said, through their own link. In multi-step
+              sessions, only people who finished can (drives the end-of-chat
+              "See what others said" link).
             - `public` — anyone with the session URL can see results without
               participating.
             Any other value is refused with 400.
@@ -4149,6 +4151,8 @@ paths:
         Takes the same body as `POST /sessions` and says what creating it would do.
         It saves nothing and calls no AI provider, so it costs nothing.
         A session with problems is still a normal answer: read `can_create`.
+        It doesn't look up `request_id`. If a request got no answer, repeat the
+        request itself.
       operationId: checkSession
       tags: [Sessions]
       requestBody:
