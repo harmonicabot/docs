@@ -5476,7 +5476,7 @@ paths:
       description: |
         Attach a snapshot of another session's SESSION.md as shared context for the project. The source session stays in its current project, and changes to its SESSION.md do not automatically update the copy.
 
-        Use a Harmonica API key with editor access on the destination project and viewer access on the source session. The account must have context-source access (Pro, LTD, or Enterprise). The source needs a SESSION.md eligible to be copied under the source session's current sharing and contribution settings.
+        Use a Harmonica API key with editor access on both the destination project and the source session. The account must have context-source access (Pro, LTD, or Enterprise). The source needs a SESSION.md eligible to be copied under the source session's current sharing and contribution settings.
 
         This REST operation is available to integrations. To add a reference to one session in the app, use its Sources panel. Project-wide references share the project's 20-source static allowance with ordinary files.
       operationId: addProjectContextSourceSession
@@ -5784,7 +5784,7 @@ paths:
         Snapshot another session's SESSION.md and add it as a context source.
         The content is captured at add-time (not live). Use `/refresh` to re-snapshot.
 
-        The caller must have at least **viewer** access on the source session.
+        The caller must have **editor** access on the source session.
         Requires a Pro, LTD, or ENTERPRISE subscription.
         Maximum 20 sources per session.
       operationId: addSessionContextSource
@@ -5823,7 +5823,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          description: Insufficient permissions or tier, or no access to source session
+          description: Insufficient permissions or tier, or no editor access to the source session
           content:
             application/json:
               schema:
