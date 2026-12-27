@@ -2732,6 +2732,28 @@ components:
             error:
               code: rate_limited
               message: Rate limit exceeded. Try again in 30 seconds.
+    DailyAiLimit:
+      description: |
+        You've reached the daily AI limit, or sent more than 100 requests in a minute.
+        `Retry-After` says how many seconds to wait.
+
+        You can start 100 AI actions a day. The app, the API and AI assistants share this
+        limit, and it resets at midnight UTC. Participants' replies and automatic reports
+        don't count. Your own sessions have no daily limit if all three model tiers use your
+        own keys and "Use Harmonica's models when my key fails" is off in Settings.
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+          description: Seconds to wait before retrying
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: rate_limited
+              message: Daily AI limit reached. Try again after midnight UTC.
 
 paths:
   /chains/{instanceId}/bmc:
@@ -2951,7 +2973,7 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/BmcError' }
-        '429': { $ref: '#/components/responses/RateLimited' }
+        '429': { $ref: '#/components/responses/DailyAiLimit' }
         '500':
           description: Preparation could not begin due to an internal error.
           content:
@@ -3070,6 +3092,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StakeholderMapError'
+        '429':
+          $ref: '#/components/responses/DailyAiLimit'
         '500':
           description: The map could not be generated.
           content:
@@ -4055,6 +4079,24 @@ paths:
                   message: topic is required
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '429':
+          description: |
+            One of these limits is reached:
+
+            - **AI actions a day:** you can start 100. Creating a session counts only if AI writes
+              something, so at this limit you can still use `generation: none`. Your own sessions
+              have no daily limit if all three model tiers use your own keys and "Use Harmonica's
+              models when my key fails" is off in Settings.
+            - **Active sessions:** you already have as many as your plan allows. End one to start
+              another.
+            - **Requests in a minute:** you can send 100.
+
+            For the daily limit and the limit per minute, `Retry-After` says how many seconds to
+            wait.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
     get:
       summary: List sessions
       description: |
@@ -4150,6 +4192,7 @@ paths:
       description: |
         Takes the same body as `POST /sessions` and says what creating it would do.
         It saves nothing and calls no AI provider, so it costs nothing.
+        It doesn't check the daily AI limit.
         A session with problems is still a normal answer: read `can_create`.
         It doesn't look up `request_id`. If a request got no answer, repeat the
         request itself.
@@ -4622,6 +4665,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/DailyAiLimit'
 
   /sessions/{id}/knowledge:
     post:
@@ -4680,6 +4725,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/DailyAiLimit'
 
   /sessions/{id}/scratchpad:
     post:
@@ -4790,6 +4837,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/DailyAiLimit'
   /sessions/{id}/chat:
     post:
       summary: Send chat message
@@ -4830,6 +4879,19 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          description: |
+            One of these limits is reached. The message wasn't saved.
+
+            - **This conversation:** it has reached its maximum length and can't continue.
+            - **This session:** it's getting too many messages right now. Send the message again
+              in the next hour.
+            - **Requests in a minute:** you can send 100. Only this answer has `Retry-After`,
+              the seconds to wait.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 
   /sessions/{id}/chat/questions:
     post:
@@ -4869,6 +4931,19 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          description: |
+            One of these limits is reached:
+
+            - **This session:** it's getting too many messages right now. The participant and their
+              answers are saved, so don't send them again. Continue with
+              `POST /sessions/{id}/chat` in the next hour.
+            - **Requests in a minute:** you can send 100. Nothing was saved. Only this answer has
+              `Retry-After`, the seconds to wait.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 
   /integrations/telegram/groups:
     get:
@@ -5014,6 +5089,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/DailyAiLimit'
     delete:
       summary: Remove participant quotes
       description: |
@@ -5127,6 +5204,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/DailyAiLimit'
         '502':
           description: LLM generation failure
           content:
@@ -5180,6 +5259,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/DailyAiLimit'
         '502':
           description: LLM generation failure
           content:

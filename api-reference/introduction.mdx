@@ -34,6 +34,12 @@ Your API key inherits your user permissions. You can access sessions you own or 
 
 API keys are limited to **100 requests per minute**. Exceeding this returns `429 Too Many Requests` with a `Retry-After` header.
 
+You can also start up to **100 AI actions a day**, for example a new report. The app, the API and AI assistants share this limit, and it resets at midnight UTC. Participants' replies and automatic reports don't count.
+
+At the daily limit, requests that need AI return `429`, also with a `Retry-After` header. Changes to a session or project are still saved, and any AI work they start follows later.
+
+Your own sessions have no daily limit if all three [model tiers](/guides/hosts/byom) use your own keys and **Use Harmonica's models when my key fails** is off in Settings.
+
 ## Error format
 
 All errors follow a consistent structure:
