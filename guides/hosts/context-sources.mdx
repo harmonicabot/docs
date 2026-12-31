@@ -91,13 +91,13 @@ When a participant pastes a web link into their conversation, Harmonica reads th
         Enter the session ID of the Harmonica session you want to reference. You can find a session's ID in its URL. The current summary of that session is attached as context.
       </Tab>
       <Tab title="MCP">
-        Enter the server URL and, if required, a bearer token for authentication. Optionally enter a comma-separated list of tool names in the **Tool allowlist** field to restrict which of the server's tools the facilitator can call. Leave it blank to allow all tools the server exposes.
+        Enter the server URL and, if required, a bearer token for authentication. Optionally enter a comma-separated list of tool names in the **Tool allowlist** field to restrict which of the server's tools the facilitator can call. Leave it blank to allow all tools of the server, except those that the server marks as changing something. To allow one of those, list it here, together with every other tool you want to use. The facilitator uses an MCP server only with people who take part in the browser, not with people who take part through an AI assistant or the API.
       </Tab>
     </Tabs>
   </Step>
 
   <Step title="Confirm">
-    Click **Add**. The source appears in the sources list immediately. The facilitator uses it in new conversations from this point forward.
+    Click **Add**. The source appears in the sources list immediately. The facilitator uses it from its next reply on, also in conversations that are already under way. An MCP server is used only in conversations that begin after you've added it.
   </Step>
 </Steps>
 
@@ -105,12 +105,12 @@ When a participant pastes a web link into their conversation, Harmonica reads th
 
 From the **Sources** tab, each attached source shows its title, type, and status.
 
-- **Remove** — detaches the source. Existing conversations already in progress are not affected.
+- **Remove** — detaches the source. The facilitator no longer reads it from its next reply on, also in conversations that are already under way. What it has already said there stays.
 - **Refresh** (session sources only) — updates the attached summary from the referenced session. Useful if that session has produced new results since you originally attached it.
 - **Mark as transcript** (file sources only) — tells Harmonica to read the file as a conversation between speakers rather than as a document. See [Meeting transcripts](#meeting-transcripts).
 
 <Tip>
-  You can add and remove sources while a session is active. Changes apply to new conversations only — participants already mid-conversation won't see a different context mid-turn.
+  You can add and remove sources while a session is active. Changes apply from the facilitator's next reply on, also in conversations that are already under way. A new MCP server, or a new address for one, is used only in conversations that begin after that.
 </Tip>
 
 ## How the facilitator uses context sources
