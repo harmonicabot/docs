@@ -4100,7 +4100,8 @@ paths:
     get:
       summary: List sessions
       description: |
-        Returns sessions the authenticated user has access to (owns or participates in).
+        Returns the sessions the authenticated user has access to: their own, those they
+        were invited to, and those in their projects.
         API keys remain account-scoped by default. A key created by a current global
         admin with the explicit `platform_sessions:read_metadata` capability may pass
         `scope=platform` to list platform-wide session metadata. That capability does
