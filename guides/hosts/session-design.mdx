@@ -5,9 +5,9 @@ description: "Edit all four prompt layers that shape how your facilitator runs a
 
 ## What is Session Design?
 
-Session Design is a panel inside the session overview modal that surfaces every layer of the AI facilitator's instructions in one place. From here you can read, edit, and version each layer — and switch the methodology template without starting over.
+Session Design is a panel under **Edit session** that surfaces every layer of the AI facilitator's instructions in one place. From here you can read, edit, and version each layer — and switch the methodology template without starting over.
 
-To open it: on any session's results page, click the session header or the settings icon to open the session overview modal, then select **Session Design** from the sidebar.
+To open it, open your session, select **Edit session**, then **Session design**.
 
 ## The four prompt layers
 
@@ -38,21 +38,21 @@ Controls how the facilitator synthesizes participant conversations into the sess
 
 ## Edit a prompt layer
 
-Each editable layer is an accordion. Expand it to read the current content, then click **Edit** to open the inline editor. Make your changes and click **Save**. The change is recorded in the edit history for that layer.
+Each editable layer is an accordion. Expand it, change the text and select **Save**. The change is recorded in the edit history for that layer.
 
 <Tip>
-  Every save is tracked. Click **History** next to any layer to see a timestamped log of changes — including what triggered each edit (manual edit, template switch, brief regeneration, or a Review-tab suggestion you applied). You can restore any earlier version from the history view. See [Session settings](/guides/hosts/session-settings#prompt-edit-history).
+  Every save is tracked. Select **History** next to **Facilitation Approach** or **Summary Generation Prompt** to see a timestamped log of changes — including what triggered each edit (manual edit, template switch, brief regeneration, or a suggestion you applied from the facilitation review). You can restore any earlier version from the history view. See [Session settings](/guides/hosts/session-settings#prompt-edit-history).
 </Tip>
 
 ## Switch the methodology template
 
-The **Template** dropdown at the top of the Session Design panel shows the methodology currently applied to this session.
+The **Template** dropdown, below the facilitator's layers, shows the methodology currently applied to this session.
 
 To switch to a different methodology:
 
 <Steps>
   <Step title="Open the Template dropdown">
-    In the Session Design panel, click the template selector at the top.
+    In **Session design**, select the current template under **Template**.
   </Step>
 
   <Step title="Choose a new template">
@@ -80,7 +80,7 @@ This is useful mid-session when you want to shift methodology in response to wha
 
 ## Brief drift and regeneration
 
-When you edit the session's core brief fields (goal, critical information, context, topic), Harmonica detects that those fields have drifted from what was used to generate the current facilitation prompt. A banner appears on the session overview offering to regenerate.
+When you edit the session's core brief fields (goal, critical information, context, topic), Harmonica detects that those fields have drifted from what was used to generate the current facilitation prompt. A banner in **Brief** then offers to regenerate.
 
 The regeneration cascade uses all four layers — your current HARMONICA.md, the active template, and the updated brief fields — to produce a new Facilitation Approach and Summary Generation. See [Regenerating after edits](/guides/hosts/creating-sessions#regenerating-after-edits) for details on when to accept vs override.
 
