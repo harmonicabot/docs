@@ -1,15 +1,15 @@
 ---
 title: "Context sources"
-description: "Attach files, prior sessions, and MCP servers so the facilitator stays grounded in your material"
+description: "Attach files, web pages, prior sessions, and MCP servers so the facilitator stays grounded in your material"
 ---
 
 ## What are context sources?
 
 Context sources are reference materials you attach to a session. The AI facilitator reads them during each participant conversation — so instead of working only from the session goal and prior discussions, it can draw on documents you've provided, summaries from related sessions, or live data from an MCP server.
 
-Up to 20 sources can be attached per session. Adding sources is a Pro feature.
+Up to 20 sources can be attached per session. On the Free plan, you can attach one web page per session. Files, sessions, MCP servers and more web pages are on paid plans.
 
-Sources can be attached to a single session or to a whole project, where they apply to every session it contains. Files and MCP servers work at either level. [GitHub repositories](#github-repositories) are project-level only.
+Sources can be attached to a single session or to a whole project, where they apply to every session it contains. Files and MCP servers work at either level. Web pages can only be attached to a single session. [GitHub repositories](#github-repositories) are project-level only.
 
 In the app, add a reference to a prior session from the receiving session's Sources panel. To share a session's SESSION.md snapshot across a project, use the project session-source operation in the [REST API](/api-reference/introduction). See [Managing projects](/guides/hosts/managing-projects#project-context-sources) for the project-level view.
 
@@ -33,11 +33,22 @@ Marking a file as a transcript also makes it usable ground for a project's opini
   Marking a source as a transcript after it has been uploaded updates its label, but it does not re-read the file. Anything already extracted keeps the reading it was given when the file was first ingested.
 </Note>
 
+### Web pages
+
+Attach a public web page, such as a report or your organization's website. Harmonica reads its text when you add it. It doesn't follow the links on the page, and it can't read pages that need a sign-in.
+
+- **Long pages:** Harmonica keeps the first 50 KB of text.
+- **PDFs:** If the address leads to a PDF, Harmonica reads the first 20 pages.
+- **Per session:** One web page on the Free plan. Remove it to add another one. On paid plans, web pages count toward the 20 sources.
+- **Per day:** Up to 20 web pages for each person, on every plan. Reading a page again counts too.
+
+If the page changes later, use **Refresh source** to read it again.
+
 ### Sessions
 
 Reference another Harmonica session by ID. The referenced session's summary is attached to this session as context. This is useful for cross-pollination: a second session can build on what the first group said, even if the participants are completely different. You need editor access to the session you reference.
 
-The snapshot is taken at the time you add the source. If the referenced session's summary changes later, use the **Refresh** action on the source to pull in the updated version.
+The snapshot is taken at the time you add the source. If the referenced session's summary changes later, use **Refresh source** to pull in the updated version.
 
 ### GitHub repositories
 
@@ -67,25 +78,28 @@ Attach an MCP (Model Context Protocol) server via its URL. The facilitator conne
 
 When a participant pastes a web link into their conversation, Harmonica reads the page and uses it in its reply, up to two links per message. The page is also added to the session's sources, labelled **Shared by a participant**, so it can inform other participants' conversations too.
 
-- These sources don't count toward the 20-source limit.
+- These sources don't count toward the 20-source limit or the one web page on the Free plan.
 - Editors can remove them from the **Sources** tab on any plan.
 - To turn this off, switch off **Participants can share links** in the session's settings. It's on by default.
 
 ## Attach a context source
 
 <Steps>
-  <Step title="Open Session Design">
-    From your session results page, open the session overview panel and navigate to the **Sources** tab.
+  <Step title="Open Sources">
+    Open your session, select **Edit session**, then **Sources**. While you create a session, **Sources** is a step of its own.
   </Step>
 
-  <Step title="Click Add source">
-    Click **Add source**. A dialog appears with three tabs: **File**, **Session**, and **MCP**.
+  <Step title="Add a source">
+    Select **Add source**. A dialog appears with four tabs: **File**, **Web page**, **Session**, and **MCP**. On the Free plan, select **Add web page**. While you create a session, each type has its own button, for example **Attach web page**.
   </Step>
 
   <Step title="Choose a source type and fill in the details">
     <Tabs>
       <Tab title="File">
         Select a plain text or Markdown file from your device. Give it a title so you can identify it in the sources list. Files over 50 KB are chunked automatically — you don't need to do anything differently.
+      </Tab>
+      <Tab title="Web page">
+        Enter the web address, with or without `https://`. If you leave the title empty, Harmonica uses the title of the page.
       </Tab>
       <Tab title="Session">
         Enter the session ID of the Harmonica session you want to reference. You can find a session's ID in its URL. The current summary of that session is attached as context.
@@ -97,17 +111,23 @@ When a participant pastes a web link into their conversation, Harmonica reads th
   </Step>
 
   <Step title="Confirm">
-    Click **Add**. The source appears in the sources list immediately. The facilitator uses it from its next reply on, also in conversations that are already under way. An MCP server is used only in conversations that begin after you've added it.
+    Select the button below the fields, for example **Attach file** or **Add page**. The source then appears in the list. The facilitator uses it from its next reply on, also in conversations that are already under way. An MCP server is used only in conversations that begin after you've added it.
   </Step>
 </Steps>
 
 ## Manage existing sources
 
-From the **Sources** tab, each attached source shows its title, type, and status.
+In **Sources**, each attached source shows its title, type, and status. Select the three dots beside it for these actions:
 
-- **Remove** — detaches the source. The facilitator no longer reads it from its next reply on, also in conversations that are already under way. What it has already said there stays.
-- **Refresh** (session sources only) — updates the attached summary from the referenced session. Useful if that session has produced new results since you originally attached it.
+- **Remove source** — detaches the source. The facilitator no longer reads it from its next reply on, also in conversations that are already under way. What it has already said there stays.
+- **Refresh source** (sessions, web pages and MCP servers) — gets the latest summary of the session, reads the web page again, or checks which tools the MCP server offers.
 - **Mark as transcript** (file sources only) — tells Harmonica to read the file as a conversation between speakers rather than as a document. See [Meeting transcripts](#meeting-transcripts).
+
+### Analysis incomplete
+
+**Analysis incomplete** beside a file or a meeting transcript means that Harmonica couldn't analyze all of it. Some of its decisions, tensions and tasks may be missing from the insights below the file and from the project's [Knowledge tab](/guides/hosts/managing-projects#project-knowledge). The facilitator still searches the whole file.
+
+If the file is very long, split it into several files and attach those instead. Otherwise, remove it and attach it again.
 
 <Tip>
   You can add and remove sources while a session is active. Changes apply from the facilitator's next reply on, also in conversations that are already under way. A new MCP server, or a new address for one, is used only in conversations that begin after that.
@@ -119,7 +139,7 @@ Context sources are read at the start of each conversation turn, before the faci
 
 1. The session's core fields (goal, context, critical information)
 2. Any organizational context you've set at the account level
-3. Session-level context sources (files, sessions, MCP)
+3. Session-level context sources (files, web pages, sessions, MCP)
 4. Scratchpad themes accumulated from prior conversations
 
 For chunked files, retrieval is based on relevance to the current conversation moment — the facilitator doesn't read the whole document on every turn, only the passages most relevant to what the participant just said.
