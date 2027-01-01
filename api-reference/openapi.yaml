@@ -5924,7 +5924,8 @@ paths:
         The page is captured as a snapshot at add-time (`source_ref` holds the URL).
         Use `/refresh` to re-scrape the latest version.
 
-        Requires a Pro, LTD, or ENTERPRISE subscription.
+        Every plan includes one web page per session. More pages require a Pro, LTD, or
+        ENTERPRISE subscription. Each person can add up to 20 pages a day.
         Maximum 20 sources per session.
       operationId: addUrlContextSource
       tags: [Context Sources]
@@ -5941,7 +5942,7 @@ paths:
                 url:
                   type: string
                   format: uri
-                  description: The http/https URL of the page to scrape. Private/local addresses are rejected.
+                  description: The http/https address of the page to scrape. Without `https://`, it's added. Private/local addresses are rejected.
                 title:
                   type: string
                   description: Human-readable title. Defaults to the scraped page title if omitted.
@@ -5961,7 +5962,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          description: Insufficient permissions or tier
+          description: Insufficient permissions, or the session already has the web page its plan includes
           content:
             application/json:
               schema:
@@ -6052,7 +6053,7 @@ paths:
       description: |
         Update a context source's title, position, mcp_config, or a single
         knowledge-curation toggle. At least one field must be provided.
-        Requires a Pro, LTD, or ENTERPRISE subscription.
+        Requires a Pro, LTD, or ENTERPRISE subscription, except for web pages.
         In `mcp_config` only `url`, `bearer` and `tool_allowlist` can be changed; other
         keys are ignored. A saved token stays with the exact address it was saved for.
         If `url` differs in any way and the request has no new `bearer`, the token is
@@ -6125,7 +6126,7 @@ paths:
       description: |
         Permanently delete a context source.
         Cascades to associated `session_embeddings` rows (file chunks).
-        Requires a Pro, LTD, or ENTERPRISE subscription.
+        Needs editor access. Works on every plan.
       operationId: deleteContextSource
       tags: [Context Sources]
       parameters:
@@ -6143,7 +6144,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          description: Insufficient permissions or tier
+          description: Insufficient permissions
           content:
             application/json:
               schema:
@@ -6162,7 +6163,8 @@ paths:
         - **url** sources: re-scrape the page from `source_ref`.
         - **file** sources: not supported — re-upload via POST /file instead (returns 422).
 
-        Requires a Pro, LTD, or ENTERPRISE subscription.
+        Requires a Pro, LTD, or ENTERPRISE subscription, except for web pages. Reading a page
+        again counts toward the 20 pages a day.
       operationId: refreshContextSource
       tags: [Context Sources]
       parameters:
