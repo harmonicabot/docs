@@ -869,6 +869,7 @@ components:
           type: string
         goal:
           type: string
+          description: "If the template asks its own questions, the host's first answer. `GET /sessions/{id}` returns all of them to editors."
         status:
           type: string
           enum: [active, completed]
